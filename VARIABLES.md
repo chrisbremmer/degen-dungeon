@@ -28,3 +28,5 @@ Game logic lives in the combat engine plugin. No editor-global variables are req
 | `dd_prev_hp`, `dd_prev_heat`, `dd_prev_chips`, `dd_prev_stress` | Cached HUD values, invalidated on room entry. |
 
 [Development flags](game/plugins/combat/engine/include/dd_debug.h) set seed, critical hits, Heat, last damage display and forced reel.
+
+`reward_pending` keeps the exit gated until the centre reward is claimed. `offer_mask` excludes the held suit during a Re-deal. The fee is charged only on confirmation.

@@ -18,11 +18,11 @@
 
 extern UBYTE adv_state, adv_next_state;
 extern UBYTE pause_state_update;
-static UBYTE hurt_timer;
+UBYTE hurt_timer;
 
-static UBYTE spawn_timer, last_damage, enemies_alive;
-static UBYTE wave, wave_delay;
-static UBYTE gate_open;
+UBYTE spawn_timer, last_damage, enemies_alive;
+UBYTE wave, wave_delay;
+UBYTE gate_open;
 UBYTE dd_hit_pause;
 
 // Actor order is the same in each layout. Indices 1..3 are critters,
@@ -30,7 +30,7 @@ UBYTE dd_hit_pause;
 #define POOL_SIZE 7
 #define HEALTH_SCALE 1
 typedef struct { UBYTE hp, phase, timer, angle, wait; } foe_t;
-static foe_t foes[POOL_SIZE + 1];
+foe_t foes[POOL_SIZE + 1];
 UBYTE dash_invulnerable;
 static UBYTE aim_direction;
 static UBYTE fire_timer;
@@ -197,7 +197,10 @@ static void update_fire(void) {
 }
 
 void dd_update(void) BANKED {
-    if (screen_update()) return;
+    if (screen_update()) {
+        if (menu == DD_PLAY && !dd_next) dd_hud(hp, heat, DD_SHOW_DAMAGE ? last_damage : chips, bet_live);
+        return;
+    }
     if (!hp) {
         projectiles_init();
         end_run(FALSE);
@@ -208,7 +211,7 @@ void dd_update(void) BANKED {
     else PLAYER.flags &= ~ACTOR_FLAG_HIDDEN;
     dash_invulnerable = (adv_state == 1); // DASH_STATE, including the eighth movement frame
     update_pool();
-    dd_hud(hp, heat, DD_SHOW_DAMAGE ? last_damage : chips, FALSE);
+    dd_hud(hp, heat, DD_SHOW_DAMAGE ? last_damage : chips, bet_live);
     // Check only after the projectile pass that landed the final hit.
     // A simultaneous lethal card must settle as a bust before a clear.
     if (hp && !enemies_alive && !wave_delay) {
@@ -218,6 +221,7 @@ void dd_update(void) BANKED {
             dd_clear_exit();
             cleared();
         }
+        if (collect()) return;
         // The door replaces the centre of the top wall. Trigger when
         // the leading edge of the 14px body reaches its threshold.
         if (PLAYER.pos.y <= PX_TO_SUBPX(24) && PLAYER.pos.x >= PX_TO_SUBPX(64)

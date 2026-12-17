@@ -17,5 +17,6 @@ void screen_init(void) BANKED;
 UBYTE screen_update(void) BANKED;
 void end_run(UBYTE win) BANKED;
 void cleared(void) BANKED;
+UBYTE collect(void) BANKED;
 void leave(void) BANKED;
 #endif
