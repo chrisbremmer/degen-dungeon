@@ -87,6 +87,38 @@ def die(rom):
         expect(health(g), 5, "roll contact cost half a heart")
     print("PASS Loaded Die shakes for 24, rolls 48 px, then stops for 30")
 
+def cards(rom):
+    with boot(rom) as g:
+        restart(g, "down")
+        frames, cards = [], []
+        for _ in range(165):
+            g.tick()
+            frames.append(pose(g))
+            cards.append(objects(g, 3))
+        throw = next(i for i, c in enumerate(cards) if c)
+        raised = frames[throw-1]
+        assert len(raised) == 2 and frames[throw-31] != raised != frames[throw]
+        expect(frames[throw-30:throw], [raised]*30, "arm raised for 30 frames")
+        expect(max(map(len, cards)), 1, "one card after tell")
+        expect(cards[throw+20][0][1]-cards[throw][0][1], 30, "1.5 pixels per frame")
+        expect(health(g), 5, "card damage")
+    print("PASS Card Sharp raises arm for 30, throws one card, hits for one half-heart")
+
+    with boot(rom) as g:
+        restart(g, "right")
+        frames, counts = [], []
+        for _ in range(150):
+            g.tick()
+            frames.append(pose(g))
+            counts.append(len(objects(g, 3)))
+        full = counts.index(3)
+        free = counts.index(0, full)
+        assert free > full + 30 and len(frames[full]) == 4
+        expect(frames[full:free], [frames[full]]*(free-full), "both Sharps wait")
+        expect(max(counts), 3, "no fourth card")
+        expect(counts[free+1], 2, "both throw after slots open")
+    print("PASS two Sharps defer both throws at three live cards")
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, default=ROM)
@@ -94,3 +126,4 @@ if __name__ == "__main__":
     print("ROM SHA-256", sha256(data).hexdigest())
     pool(data)
     die(data)
+    cards(data)

@@ -68,4 +68,44 @@ static void die_update(actor_t *a, foe_t *f) {
         chase(a, 11, FALSE);
     }
 }
+
+// Count the actual pool on each launch. A second Sharp in the same frame
+// sees any card just thrown by the first one.
+static UBYTE card_count(void) {
+    UBYTE count = 0;
+    for (projectile_t *p = projectiles_active_head; p; p = p->next) {
+        if (p->def.collision_group == COLLISION_GROUP_2) ++count;
+    }
+    return count;
+}
+
+static void sharp_update(actor_t *a, foe_t *f) {
+    // 90 frames between the throw and the next 30-frame windup.
+    if (f->phase == DD_READY && f->wait >= 90) {
+        f->phase = DD_TELL;
+        f->timer = 30;
+    }
+    if (f->phase == DD_TELL) {
+        actor_set_frames(a, 13, 14);
+        if (f->timer) {
+            --f->timer;
+            return;
+        }
+        if (card_count() >= 3) return; // Hold the raised arm until a slot opens.
+        projectile_launch(1, &a->pos, aim_octant(a));
+        f->phase = DD_THROW;
+        f->timer = 6;
+        f->wait = 0;
+    }
+    ++f->wait;
+    if (f->phase == DD_THROW) {
+        actor_set_frames(a, 14, 15);
+        if (!--f->timer) f->phase = DD_READY;
+    } else {
+        UBYTE x = SUBPX_TO_PX(DISTANCE(PLAYER.pos.x, a->pos.x));
+        UBYTE y = SUBPX_TO_PX(DISTANCE(PLAYER.pos.y, a->pos.y));
+        if (x * x + y * y < 48 * 48) chase(a, 16, TRUE);
+        else actor_set_anim_idle(a);
+    }
+}
 #endif

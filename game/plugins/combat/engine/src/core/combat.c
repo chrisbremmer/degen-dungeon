@@ -18,6 +18,7 @@ extern UBYTE pause_state_update;
 static UBYTE hurt_timer;
 static UBYTE hp, heat;
 static UBYTE spawn_timer, last_damage, enemies_alive;
+static UBYTE drill;
 UBYTE dd_hit_pause;
 
 // Actor order is the same in each layout. Indices 1..3 are critters,
@@ -49,9 +50,20 @@ static void spawn(UBYTE id, UBYTE x, UBYTE y) {
 
 static void spawn_wave(void) {
     spawn_timer = 31;
-    // Hold B during a restart to isolate the roll and its recovery.
-    if (joypads.joy0 & J_B) {
+    // Optional drills on restart for checking exact timings in the ROM.
+    drill = joypads.joy0 & (J_B | J_DOWN | J_RIGHT);
+    if (drill == J_B) {
         spawn(4, 80, 24);
+        return;
+    }
+    if (drill == J_DOWN) {
+        spawn(6, 80, 24);
+        return;
+    }
+    if (drill == J_RIGHT) {
+        spawn(6, 32, 32);
+        spawn(7, 128, 32);
+        foes[6].wait = foes[7].wait = 60;
         return;
     }
     spawn(1, 32, 40);
@@ -141,6 +153,14 @@ static void player_hit(UBYTE amount) {
 static void update_pool(void) {
     if (spawn_timer == 31) spawn_wave();
     if (spawn_timer) --spawn_timer;
+    // Force both Sharps to finish winding up with all three slots full.
+    if (drill == J_RIGHT && !spawn_timer && foes[6].wait == 90 && foes[6].phase == DD_READY && !card_count()) {
+        upoint16_t origin = { PX_TO_SUBPX(16), PX_TO_SUBPX(40) };
+        for (UBYTE j = 0; j < 3; ++j) {
+            projectile_launch(1, &origin, ANGLE_RIGHT);
+            origin.y += PX_TO_SUBPX(16);
+        }
+    }
     for (UBYTE i = 1; i <= POOL_SIZE; ++i) {
         actor_t *a = &actors[i];
         if (!foes[i].hp) {
@@ -157,7 +177,8 @@ static void update_pool(void) {
             if (!hp) return;
         }
         if (i < 4) chase(a, 16, FALSE);
-        else die_update(a, &foes[i]);
+        else if (i < 6) die_update(a, &foes[i]);
+        else sharp_update(a, &foes[i]);
     }
 }
 
@@ -230,6 +251,12 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         if (tile_col_test_range_x(COLLISION_ALL, y, left, right)) return TRUE;
     }
     if (dd_stress) return FALSE;
+    if (shot->def.collision_group == COLLISION_GROUP_2) {
+        if (!hp) return TRUE;
+        if (dash_invulnerable || !bb_intersects(&shot->def.bounds, &shot->pos, &PLAYER.bounds, &PLAYER.pos)) return FALSE;
+        player_hit(1);
+        return TRUE;
+    }
     if (!hp || spawn_timer) return FALSE;
     for (UBYTE i = 1; i <= POOL_SIZE; ++i) {
         actor_t *a = &actors[i];
