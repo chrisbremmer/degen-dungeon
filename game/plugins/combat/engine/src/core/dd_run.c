@@ -231,6 +231,5 @@ void cleared(void) BANKED {
 
 void leave(void) BANKED {
     if (room_number < 5 && chips >= 10) show(DD_BET);
-    else if (room_number < 5) advance();
-    else end_run(FALSE);
+    else advance();
 }

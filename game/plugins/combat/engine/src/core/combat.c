@@ -8,6 +8,7 @@
 #include "events.h"
 #include "dd_hud.h"
 #include "dd_gate.h"
+#include "dd_boss.h"
 #include "dd_debug.h"
 #include "dd_route.h"
 #include <rand.h>
@@ -59,6 +60,15 @@ static void spawn(UBYTE id, UBYTE x, UBYTE y) {
     ++enemies_alive;
 }
 
+void summon(UBYTE n) BANKED {
+    for (UBYTE i = 1; i <= 3 && n; ++i) {
+        if (foes[i].hp) continue;
+        spawn(i, i == 1 ? 32 : i == 2 ? 80 : 136, i == 3 ? 88 : 64);
+        foes[i].blink = 30;
+        --n;
+    }
+}
+
 static void spawn_wave(void) {
     spawn_timer = 31;
     const UBYTE *ids = encounters[tier][enemy_set][wave-1];
@@ -78,7 +88,7 @@ void dd_init(void) BANKED {
     // Keep the pool out of the first scene repaint until the scripts finish.
     if (actors_len == POOL_SIZE + 1) {
         for (UBYTE i = 1; i <= POOL_SIZE; ++i) {
-            foes[i].hp = 0;
+            memset(&foes[i], 0, sizeof(foe_t));
             actors[i].flags |= ACTOR_FLAG_HIDDEN | ACTOR_FLAG_DISABLED;
         }
         spawn_timer = 31;
@@ -198,7 +208,8 @@ static void update_pool(void) {
         spawn_wave();
     }
     if (spawn_timer) --spawn_timer;
-    for (UBYTE i = 1; i <= POOL_SIZE; ++i) {
+    UBYTE end = layout == 6 ? 3 : POOL_SIZE;
+    for (UBYTE i = 1; i <= end; ++i) {
         actor_t *a = &actors[i];
         if (!foes[i].hp) {
             if (a->flags & ACTOR_FLAG_ACTIVE) deactivate_actor(a);
@@ -208,6 +219,11 @@ static void update_pool(void) {
         if (f->immune) --f->immune;
         if (f->pierce) --f->pierce;
         if (f->gilded && !--f->gilded) f->status = 0;
+        if (f->blink) {
+            if (--f->blink & 4) a->flags |= ACTOR_FLAG_HIDDEN;
+            else a->flags &= ~ACTOR_FLAG_HIDDEN;
+            continue;
+        }
         if (spawn_timer) {
             if ((spawn_timer - 1) & 4 && spawn_timer < 29) a->flags |= ACTOR_FLAG_HIDDEN;
             else a->flags &= ~ACTOR_FLAG_HIDDEN;
@@ -253,11 +269,31 @@ void dd_update(void) BANKED {
     if (hurt_timer & 2) PLAYER.flags |= ACTOR_FLAG_HIDDEN;
     else PLAYER.flags &= ~ACTOR_FLAG_HIDDEN;
     dash_invulnerable = (adv_state == 1); // DASH_STATE, including the eighth movement frame
+    if (layout == 6) {
+        if (!wave) {
+            wave = 1;
+            spawn_timer = 0;
+            boss_init();
+            dd_hud(hp, heat, show_damage ? last_damage : chips, bet_live);
+            return;
+        } else if (!boss_hp) {
+            projectiles_init();
+            for (UBYTE i = 1; i <= POOL_SIZE; ++i) {
+                if (actors[i].flags & ACTOR_FLAG_ACTIVE) deactivate_actor(&actors[i]);
+                foes[i].hp = 0;
+            }
+            enemies_alive = 0;
+            end_run(TRUE);
+            return;
+        }
+        if (foes[4].pierce) --foes[4].pierce;
+        boss_update();
+    }
     update_pool();
     dd_hud(hp, heat, show_damage ? last_damage : chips, bet_live);
     // Check only after the projectile pass that landed the final hit.
     // A simultaneous lethal card must settle as a bust before a clear.
-    if (hp && !enemies_alive && !wave_delay) {
+    if (layout != 6 && hp && !enemies_alive && !wave_delay) {
         if (!gate_open) {
             gate_open = TRUE;
             projectiles_init();
@@ -279,6 +315,11 @@ static void damage(UBYTE id, UBYTE amount, point16_t *direction) {
     actor_t *enemy = &actors[id];
     foe_t *f = &foes[id];
     last_damage = amount;
+    if (layout == 6 && id == 4) {
+        boss_hit(amount);
+        dd_hit_pause = 3;
+        return;
+    }
     f->hp = f->hp > amount ? f->hp - amount : 0;
     WORD x = enemy->pos.x, y = enemy->pos.y;
     if (direction->x) x += direction->x > 0 ? 128 : -128;
@@ -289,11 +330,11 @@ static void damage(UBYTE id, UBYTE amount, point16_t *direction) {
     if (!f->hp) {
         ++kills;
         --enemies_alive;
-        if (!enemies_alive && wave == 1) {
+        if (layout != 6 && !enemies_alive && wave == 1) {
             // Hit pause already accounts for three of the 30 display ticks.
             wave_delay = 30 - dd_hit_pause;
         }
-        chips += f->gilded ? 4 : 1;
+        if (layout != 6) chips += f->gilded ? 4 : 1;
         if (chips > 999) chips = 999;
         memset(f, 0, sizeof(*f));
         dd_tint[id] = 0;
@@ -328,9 +369,11 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         return TRUE;
     }
     if (!hp || spawn_timer) return FALSE;
-    for (UBYTE i = 1; i <= POOL_SIZE; ++i) {
+    UBYTE end = layout == 6 ? 4 : POOL_SIZE;
+    for (UBYTE i = 1; i <= end; ++i) {
+        UBYTE lever = layout == 6 && i == 4;
         actor_t *a = &actors[i];
-        if (!foes[i].hp || !bb_intersects(&shot->def.bounds, &shot->pos, &a->bounds, &a->pos)) continue;
+        if ((lever ? !boss_hp : !foes[i].hp || foes[i].blink) || !bb_intersects(&shot->def.bounds, &shot->pos, &a->bounds, &a->pos)) continue;
         foe_t *f = &foes[i];
         UBYTE through = piercing[shot - projectiles];
         if (through && f->pierce) continue;
@@ -341,7 +384,13 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
             do { roll = rand(); } while (roll >= 200);
             if (roll % 100 < heat * 10) amount *= 2;
         }
+        if (lever && glow_timer) amount *= 2;
         damage(i, amount, &shot->delta_pos);
+        if (lever) {
+            if (!through) return TRUE;
+            f->pierce = 20;
+            continue;
+        }
         if (f->hp) {
             if (attack_slot == 2 && !f->immune) {
                 f->charmed = TRUE;

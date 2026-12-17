@@ -34,3 +34,13 @@ Game logic lives in the combat engine plugin. No editor-global variables are req
 [Development flags](game/plugins/combat/engine/include/dd_debug.h) set seed, critical hits, Heat, last damage display and forced reel.
 
 `reward_pending` keeps the exit gated until the centre reward is claimed. `offer_mask` excludes the held suit during a Re-deal. The fee is charged only on confirmation.
+
+## One-Armed Bandit
+
+| State | Purpose |
+| --- | --- |
+| `boss_hp`, `hp_segments`, `boss_phase` | 400 HP, eight 50-point segments, phase two at 200 or lower. |
+| `reel_result`, `forced_reel`, `reel_step` | Result and test override (1 cherries, 2 sevens, 3 bars), half-symbol scroll offset. |
+| `boss_state`, `boss_timer`, `boss_jackpot`, `volleys_left` | Spin, tell, volley, mark, landing or glow, frame counter, second attack and coin waves. |
+| `glow_timer`, `lever_flash`, `carpet[3][2][4]` | Double damage window, hit pose, original tiles and attributes below bar shadows. |
+
