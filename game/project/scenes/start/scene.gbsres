@@ -69,7 +69,25 @@
         "override": false
       },
       "children": {
-        "true": []
+        "true": [
+          {
+            "id": "f2c7abaa-9ec9-4f30-8762-85105bad2f11",
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "12f07015-0a42-504a-8d39-3f689e13ad3a",
+              "x": {
+                "type": "number",
+                "value": 9
+              },
+              "y": {
+                "type": "number",
+                "value": 8
+              },
+              "direction": "down",
+              "fadeSpeed": "1"
+            }
+          }
+        ]
       }
     },
     {

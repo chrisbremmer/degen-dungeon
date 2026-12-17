@@ -14,3 +14,4 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `enemy_hp` | Practice critter health, 4 to 0. Zero stops further hits and pursuit. |
 | `last_damage` | Most recent accepted enemy hit, reset on room entry. |
 | `dd_hit_pause` | Three frozen frames following a hit. |
+| `hurt_timer` | 60 frames after an accepted player hit. Nonzero shields further hits and controls flicker. Zero HP freezes practice until Start restarts. |

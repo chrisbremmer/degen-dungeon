@@ -10,7 +10,9 @@
 #define CHIP_SLOT 0
 #define CHIP_LIMIT 2
 
-extern UBYTE adv_state;
+extern UBYTE adv_state, adv_next_state;
+extern UBYTE pause_state_update;
+static UBYTE hurt_timer;
 static UBYTE hp, heat;
 static UBYTE spawn_timer;
 static UBYTE enemy_hp, last_damage;
@@ -26,6 +28,7 @@ void dd_init(void) BANKED {
     enemy_hp = 4;
     spawn_timer = 30;
     CRITTER.pos.y = PX_TO_SUBPX(100);
+    hurt_timer = 0;
     hp = 6;
     heat = 0;
     chips = 10;
@@ -83,10 +86,32 @@ static void update_critter(void) {
     approach(&CRITTER);
 }
 
+// Appendix A: contact and cards share the same gate and recovery.
+static void player_hit(UBYTE amount) {
+    if (!hp || dash_invulnerable || hurt_timer) return;
+    hp = hp > amount ? hp - amount : 0;
+    heat = 0;
+    hurt_timer = 60;
+    adv_next_state = 2; // Adventure KNOCKBACK_STATE
+    if (!hp) {
+        pause_state_update = TRUE;
+        PLAYER.flags |= ACTOR_FLAG_HIDDEN;
+        projectiles_init();
+    }
+}
+
 void dd_update(void) BANKED {
-    update_critter();
+    if (!hp) return;
+    if (hurt_timer) --hurt_timer;
+    if (hurt_timer & 2) PLAYER.flags |= ACTOR_FLAG_HIDDEN;
+    else PLAYER.flags &= ~ACTOR_FLAG_HIDDEN;
     dash_invulnerable = (adv_state == 1); // DASH_STATE, including the eighth movement frame
+    if (!spawn_timer && enemy_hp && bb_intersects(&CRITTER.bounds, &CRITTER.pos, &PLAYER.bounds, &PLAYER.pos)) {
+        player_hit(1);
+    }
+    update_critter();
     dd_hud(hp, heat, chips, FALSE);
+    if (!hp) return;
     // The Adventure interaction override consumes A in frame_joy.
     // Read the raw held state so release starts a fresh tap immediately.
     if (!(joypads.joy0 & J_A)) return;
@@ -130,7 +155,7 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         UBYTE y = shot->delta_pos.y > 0 ? bottom : top;
         if (tile_col_test_range_x(COLLISION_ALL, y, left, right)) return TRUE;
     }
-    if (!spawn_timer && enemy_hp && bb_intersects(&shot->def.bounds, &shot->pos, &CRITTER.bounds, &CRITTER.pos)) {
+    if (hp && !spawn_timer && enemy_hp && bb_intersects(&shot->def.bounds, &shot->pos, &CRITTER.bounds, &CRITTER.pos)) {
         damage(&CRITTER, 2, &shot->delta_pos);
         return TRUE;
     }
