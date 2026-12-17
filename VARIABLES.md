@@ -1,9 +1,10 @@
-# Milestone 2 variables
+# Degen Dungeon variables
 
 Combat state lives in the project engine plugin, in `combat.c`. The boot counter was a Milestone 0 cartridge test. This build leaves the old save alone.
 
 | State | Lifetime and purpose |
 | --- | --- |
+| `room_order[6]`, `tier`, `enemy_set` | Shuffled indices 0–5, difficulty index 0–2 and set A or B (0 or 1). |
 | `aim_direction` | Cardinal direction when A is pressed. Scene entry resets it to down. |
 | `fire_timer` | Frames to the next held shot. A fresh press fires immediately and resets the 16-frame interval. |
 | `shots_alive()` | Counts group 3 in the native pool when firing. At most two live chips. |

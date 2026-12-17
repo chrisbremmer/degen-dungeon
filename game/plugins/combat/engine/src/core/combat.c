@@ -9,6 +9,7 @@
 #include "dd_hud.h"
 #include "dd_summary.h"
 #include "dd_debug.h"
+#include "dd_route.h"
 #include <rand.h>
 
 // One hardware pool. Slot 0 is Chip Flick, slot 1 is reserved for enemy cards.
@@ -22,6 +23,7 @@ static UBYTE hp, heat;
 static UBYTE spawn_timer, last_damage, enemies_alive;
 static UBYTE drill, wave, wave_delay, kills;
 static UBYTE finished, gate_open;
+UBYTE room_order[6], tier, enemy_set;
 UBYTE dd_hit_pause;
 
 // Actor order is the same in each layout. Indices 1..3 are critters,
@@ -71,15 +73,11 @@ static void spawn_wave(void) {
     }
     // Teach the opening shot, then put the second wave's threat on
     // the flank so that the same firing line cannot cover both waves.
-    if (wave == 1) {
-        spawn(1, 32, 40);
-        spawn(2, 128, 40);
-        spawn(drill == J_UP ? 3 : 6, 80, 32);
-    } else {
-        spawn(1, 80, 32);
-        spawn(2, 128, 40);
-        spawn(drill == J_UP ? 6 : 4, 32, 56);
-    }
+    const UBYTE *ids = encounters[tier][enemy_set][wave-1];
+    spawn(ids[0], wave == 1 ? 32 : 80, wave == 1 ? 40 : 32);
+    spawn(ids[1], 128, 40);
+    spawn(ids[2], wave == 1 ? 80 : 32, wave == 1 ? 32 : 56);
+    if (ids[3]) spawn(ids[3], 32, 64);
 }
 
 void dd_init(void) BANKED {
@@ -98,6 +96,8 @@ void dd_init(void) BANKED {
         spawn_timer = 31;
     }
     hp = 6;
+    shuffle(DD_FIXED_SEED, room_order);
+    tier = 0;
     initrand(DD_FIXED_SEED ? DD_FIXED_SEED : DIV_REG);
     heat = DD_START_HEAT;
     chips = 10;
@@ -173,6 +173,7 @@ static void update_pool(void) {
         wave = 1;
         drill = joypads.joy0 & (J_B | J_DOWN | J_RIGHT | J_UP);
         if (drill & (drill - 1)) drill = 0;
+        enemy_set = drill != J_UP;
         spawn_wave();
     } else if (wave_delay && !--wave_delay) {
         wave = 2;
