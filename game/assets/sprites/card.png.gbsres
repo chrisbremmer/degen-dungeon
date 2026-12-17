@@ -1,0 +1,116 @@
+{
+  "_resourceType": "sprite",
+  "id": "16fe9617-bd5b-5d7e-9119-d69bf9b46044",
+  "name": "Thrown Card",
+  "symbol": "sprite_card",
+  "states": [
+    {
+      "id": "59cb76c3-17ef-5fda-9742-c43a60ab9842",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "7f6fa93e-af3f-5f4e-a8b5-5c5c71a59244",
+          "frames": [
+            {
+              "id": "f08ad138-690d-5f18-814e-163214cac036",
+              "tiles": [
+                {
+                  "id": "2e63ea8f-a675-5425-a46d-b3a7e36a0413",
+                  "x": 4,
+                  "y": 0,
+                  "sliceX": 4,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "06b9911f-c63e-57da-8b92-678076a38cfd",
+          "frames": [
+            {
+              "id": "b758b061-0a3b-54ba-b072-f78136f8857e",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "97f8a57b-a089-5ec0-9582-b8bba75e1df6",
+          "frames": [
+            {
+              "id": "f45f9c6d-82d5-5c80-b446-b491f88805db",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "ba035e19-cbd0-5a86-b4f6-52c344d90420",
+          "frames": [
+            {
+              "id": "69095dbb-4a2d-5221-8e21-1c000cb5d600",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "4a202132-5b04-5528-8746-1542f1deb604",
+          "frames": [
+            {
+              "id": "21001eee-5641-5fa0-bb44-d0b1f107289b",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "88d834c3-3ef5-5adb-a1d1-94742779c8b6",
+          "frames": [
+            {
+              "id": "7c9a2e3d-21e1-56c1-845c-98e0ca0663a0",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "40e7f748-efd2-53c8-b893-33b1a7436f41",
+          "frames": [
+            {
+              "id": "35182650-e5c6-5057-a93c-894781a4431e",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "db2b7d5e-a1b7-5cc9-8bb0-1024b9644bc4",
+          "frames": [
+            {
+              "id": "cca27831-4103-5850-880a-ae54fb6e2b67",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 1,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 4,
+  "boundsY": -4,
+  "boundsWidth": 8,
+  "boundsHeight": 8,
+  "animSpeed": 7,
+  "filename": "card.png",
+  "width": 16,
+  "height": 16,
+  "checksum": "edb72517a5d824f79090297a64b657f0448fe9e1"
+}

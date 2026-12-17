@@ -25,7 +25,10 @@ static UBYTE dash_invulnerable;
 static UBYTE aim_direction;
 static UBYTE fire_timer;
 
+#include "dd_stress.h"
+
 void dd_init(void) BANKED {
+    stress_init();
     dd_hit_pause = last_damage = 0;
     enemy_hp = 4;
     practice_delay = 0;
@@ -113,6 +116,10 @@ static void player_hit(UBYTE amount) {
 }
 
 void dd_update(void) BANKED {
+    if (dd_stress) {
+        stress_update();
+        return;
+    }
     if (!hp) return;
     if (hurt_timer) --hurt_timer;
     if (hurt_timer & 2) PLAYER.flags |= ACTOR_FLAG_HIDDEN;
@@ -168,6 +175,7 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         UBYTE y = shot->delta_pos.y > 0 ? bottom : top;
         if (tile_col_test_range_x(COLLISION_ALL, y, left, right)) return TRUE;
     }
+    if (dd_stress) return FALSE;
     if (hp && !spawn_timer && enemy_hp && bb_intersects(&shot->def.bounds, &shot->pos, &CRITTER.bounds, &CRITTER.pos)) {
         UBYTE amount = 2;
 #if DD_CRITS_ON

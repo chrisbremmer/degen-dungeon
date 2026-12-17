@@ -31,3 +31,11 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 ## Practice
 
 `practice_delay` keeps the one defeated critter off-screen for 60 frames before its next spawn blink. Repeats are for the five-minute hardware check. They do not advance waves or rooms.
+
+## Pressure Table
+
+| State | Purpose |
+| --- | --- |
+| `dd_stress` | Cleared by scene initialization. Set by the Pressure Table startup script only. |
+| `stress_phase` | Eight-bit patrol phase for the four moving actors. |
+| `sample_start`, `updates`, `cadence` | Low byte of the starting display tick, simulation update count, and previous window's reading. In this room the lightning bolt marks the update counter. |

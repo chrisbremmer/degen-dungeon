@@ -153,6 +153,37 @@
         "y": 16,
         "color": "black"
       }
+    },
+    {
+      "id": "c6aefe5b-c0e3-4028-855c-4b9304f58572",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "select"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": [
+          {
+            "id": "6a158442-3e0e-4176-a19b-f8fc9281e3d9",
+            "command": "EVENT_SWITCH_SCENE",
+            "args": {
+              "sceneId": "13a1db03-18c1-4f4f-985e-97d3eacf9227",
+              "x": {
+                "type": "number",
+                "value": 9
+              },
+              "y": {
+                "type": "number",
+                "value": 8
+              },
+              "direction": "down",
+              "fadeSpeed": "1"
+            }
+          }
+        ]
+      }
     }
   ],
   "playerHit1Script": [],
