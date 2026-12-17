@@ -11,12 +11,16 @@
 
 extern UBYTE adv_state;
 static UBYTE hp, heat;
+static UBYTE spawn_timer;
+#define CRITTER actors[1]
 static UWORD chips;
 static UBYTE dash_invulnerable;
 static UBYTE aim_direction;
 static UBYTE fire_timer;
 
 void dd_init(void) BANKED {
+    spawn_timer = 30;
+    CRITTER.pos.y = PX_TO_SUBPX(100);
     hp = 6;
     heat = 0;
     chips = 10;
@@ -40,7 +44,38 @@ static void flick(void) {
     projectile_launch(CHIP_SLOT, &PLAYER.pos, (UBYTE)((DIR_UP - aim_direction) * 64));
 }
 
+// Chase on the open carpet. All coordinates use 32 subpixels per pixel.
+static void approach(actor_t *enemy) {
+    WORD dx = PLAYER.pos.x - enemy->pos.x;
+    WORD dy = PLAYER.pos.y - enemy->pos.y;
+    UWORD x = dx < 0 ? -dx : dx;
+    UWORD y = dy < 0 ? -dy : dy;
+    UBYTE facing = x > y ? (dx < 0 ? DIR_LEFT : DIR_RIGHT) : (dy < 0 ? DIR_UP : DIR_DOWN);
+    // A cheap length estimate keeps diagonal pursuit close to 30 px/s.
+    UWORD distance = x > y ? x + (y >> 1) : y + (x >> 1);
+    if (distance <= 16) {
+        actor_set_anim_idle(enemy);
+        return;
+    }
+    WORD vx = ((x >> 1) << 4) / (distance >> 1);
+    WORD vy = ((y >> 1) << 4) / (distance >> 1);
+    enemy->pos.x += dx < 0 ? -vx : vx;
+    enemy->pos.y += dy < 0 ? -vy : vy;
+    actor_set_dir(enemy, facing, TRUE);
+}
+
+static void update_critter(void) {
+    if (spawn_timer) {
+        --spawn_timer;
+        if (spawn_timer & 4) CRITTER.flags |= ACTOR_FLAG_HIDDEN;
+        else CRITTER.flags &= ~ACTOR_FLAG_HIDDEN;
+        return;
+    }
+    approach(&CRITTER);
+}
+
 void dd_update(void) BANKED {
+    update_critter();
     dash_invulnerable = (adv_state == 1); // DASH_STATE, including the eighth movement frame
     dd_hud(hp, heat, chips, FALSE);
     // The Adventure interaction override consumes A in frame_joy.
