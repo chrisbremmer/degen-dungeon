@@ -205,6 +205,44 @@ def pressure(rom):
         expect(len(objects(g, 2)), 6, "pool restored")
     print("PASS Pressure Table round trip, full load and manual shooting")
 
+def alternate(rom, capture=None):
+    """Replay set A. Dash left to line up with the last Sharp, then exit."""
+    with boot(rom) as g:
+        held = set()
+        tick = 0
+
+        def move(n, *keys):
+            nonlocal held, tick
+            for key in held.difference(keys):
+                g.button_release(key)
+            for key in keys:
+                if key not in held:
+                    g.button_press(key)
+            held = set(keys)
+            for _ in range(n):
+                g.tick()
+                tick += 1
+                if capture is not None and tick >= 99 and tick % 3 == 0:
+                    capture.append(g.screen.image.convert("RGB"))
+
+        move(98, "up")
+        move(17)
+        move(465, "a")
+        expect(len(objects(g, 2)), 2, "last Sharp survives centre line")
+        move(3, "left")
+        move(1, "left", "b")
+        move(20, "left")
+        move(1, "up")
+        move(2)
+        move(112, "a")
+        expect(list(g.memory[0x9808:0x980c]), list(range(72, 76)), "set A gate")
+        move(47, "right")
+        move(110, "up")
+        move(85)
+        scorecard(g, "CLEAR")
+        expect(g.memory[0x98e7], 6, "all set A enemies defeated")
+    print("PASS set A flank dash, final Sharp and exit")
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, default=ROM)
@@ -217,3 +255,4 @@ if __name__ == "__main__":
     bust(data)
     clear(data)
     pressure(data)
+    alternate(data)
