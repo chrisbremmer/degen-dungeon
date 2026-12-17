@@ -14,7 +14,7 @@ Game logic lives in the combat engine plugin. No editor-global variables are req
 | `kills`, `rooms_cleared`, `won` | Run totals preserved through the summary. |
 | `best_cashout`, `record` | Session high score backed by cartridge RAM bank 0 at BFF8 with signature and complement. |
 | `menu`, `choice`, `replacing`, `offer_mask` | Current screen and row, slot to replace and available suit bits. |
-| `open_menu`, `hidden`, `under`, `pickup`, `excuse`, `glyphs`, `colors` | Overlay cache, sprite visibility, saved map and attributes, reward tiles, bust line index, text row buffers. |
+| `ending_frame`, `open_menu`, `hidden`, `under`, `pickup`, `excuse`, `glyphs`, `colors` | Closing walk frame, overlay cache, sprite visibility, saved map and attributes, reward tiles, bust line index, text row buffers. |
 
 ## Combat
 
@@ -48,4 +48,3 @@ Game logic lives in the combat engine plugin. No editor-global variables are req
 ## Sound
 
 `audio_ready` initializes the CGB sound hardware once. `tune`, `bar_index`, `beat` and `ticks_left` follow the score, while `bass_gate` sets the length of a bass note. `effect`, `effect_step` and `fx_wait` schedule short sound effects on the first pulse and noise channels.
-

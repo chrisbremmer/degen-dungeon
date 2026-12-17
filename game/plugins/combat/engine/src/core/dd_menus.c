@@ -298,11 +298,33 @@ static void ending(UBYTE y) {
         case 3: case 11: rule(); break;
         case 4: center("THE REGULAR", PAPER); break;
         case 5: center("EYES HIS STACK.", PAPER); break;
-        case 7: center("THEN THE DOORS", PAPER); break;
-        case 8: center("IN THE FLOOR.", PAPER); break;
+        case 8: center("THEN THE DOORS", PAPER); break;
+        case 9: center("IN THE FLOOR.", PAPER); break;
         case 10: center("HE WALKS BACK IN.", GOLD); break;
         case 12: center("A AGAIN", PAPER); break;
     }
+}
+
+// Reuse the heading tiles after the scorecard. Look back at the chips,
+// turn towards the doors, walk over and disappear through the floor.
+static UBYTE ending_frame;
+
+static void vignette(UBYTE x, UBYTE tile) {
+    UBYTE cells[4] = {tile, tile+1, tile+2, tile+3};
+    set_bkg_tiles(x, 6, 2, 2, cells);
+}
+
+void dd_ending_tick(void) BANKED {
+    if (ending_frame >= 108) return;
+    ++ending_frame;
+    if (ending_frame == 36) vignette(9, 66);
+    if (ending_frame >= 60 && ending_frame <= 90 && !(ending_frame % 6)) {
+        UBYTE x = 10 + (ending_frame - 60) / 6;
+        fill_bkg_rect(x-1, 6, 1, 2, BLANK);
+        vignette(x, x & 1 ? 66 : 70);
+    }
+    if (ending_frame == 98) vignette(15, 74);
+    if (ending_frame == 108) vignette(15, 58);
 }
 
 static UBYTE overlay(void) {
@@ -348,6 +370,16 @@ void dd_draw_menu(void) BANKED {
         send_row(y);
     }
     border(14, FLIP_Y);
+    if (menu == DD_ENDING) {
+        ending_frame = 0;
+        VBK_REG = VBK_BANK_1;
+        set_bkg_data(54, 24, menu_finale);
+        fill_bkg_rect(3, 6, 14, 2, GOLD);
+        VBK_REG = VBK_BANK_0;
+        vignette(3, 54);
+        vignette(9, 62);
+        vignette(15, 58);
+    }
     if (menu == DD_SUMMARY && !won) excuse = (excuse+1) & 7;
     open_menu = menu;
 }

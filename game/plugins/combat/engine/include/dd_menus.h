@@ -19,6 +19,7 @@ extern UBYTE hp, max_hp, heat, room_number, bet_live, attack_slot, dash_slot;
 extern UBYTE menu, choice, offer_mask, won, rooms_cleared, kills, replacing;
 extern UWORD chips, best_cashout;
 
+void dd_ending_tick(void) BANKED;
 void dd_draw_menu(void) BANKED;
 void dd_close_menu(void) BANKED;
 void dd_prompt(void) BANKED;

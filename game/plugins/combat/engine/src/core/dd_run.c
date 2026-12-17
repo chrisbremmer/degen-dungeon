@@ -205,6 +205,7 @@ UBYTE screen_update(void) BANKED {
             }
             break;
         case DD_ENDING:
+            dd_ending_tick();
             if (INPUT_A_PRESSED) travel(7);
             break;
         case DD_BET:

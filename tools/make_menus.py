@@ -57,6 +57,31 @@ def heading(s):
     return split(im)
 
 
+def finale():
+    """Six 16px poses share the outgoing summary heading's VRAM."""
+    from export import RIGHT
+    stack = [
+        "................", ".....0..........", "....101.........", ".....0..........",
+        "........11111...", ".......1000011..", ".......2122212..", "....1111111101..",
+        "...10000012212..", "...21222121101..", ".1111110112212..", "10000011011101..",
+        "21222122122212..", "10111011011101..", ".222222222222...", "................",
+    ]
+    doors = [
+        "..000000000000..", ".01111111111110.", ".01222222222210.", ".01210000001210.",
+        ".0121.0000.1210.", ".0121..00..1210.", ".0121......1210.", ".01211....11210.",
+        ".01212....21210.", ".0121......1210.", ".0121......1210.", ".0121......1210.",
+        ".0121......1210.", ".01000000000010.", "0111111111111110", "2222222222222222",
+    ]
+    rows = RIGHT.split()
+    def hero(grid):
+        return ['.'*16] + ['.' + r + '.' for r in grid] + ['.'*16]
+    left = hero([r[::-1] for r in rows])
+    step = hero(rows[:-2]+['..2000222112..','..2222.220002.'])
+    drop = hero(rows)[:8]+doors[13:]+['.'*16]*5
+    return [cell for pic in (stack, doors, left, hero(rows), step, drop)
+            for cell in reward(pic)]
+
+
 def generate():
     tiles = [tile(['.' + f'{v:05b}'.translate(str.maketrans('10','1.')) + '..'
                    for v in FONT[c]] + ['........']) for c in ALPHABET]
@@ -67,7 +92,7 @@ def generate():
         tiles.append(tile(rows))
     assert len(tiles) <= 62
     for name, group in [('font', tiles), ('cards', reward(CARDS)), ('drink', reward(DRINK)),
-                        ('win', heading('CASHED OUT')), ('loss', heading('BUSTED'))]:
+                        ('finale', finale()), ('win', heading('CASHED OUT')), ('loss', heading('BUSTED'))]:
         lines += emit('menu_'+name, [b for im in group for b in encode(im)])
     lines.append('static const char * const excuses[8][2] = {')
     lines.extend(f'    {{"{a}","{b}"}},' for a,b in EXCUSES)
