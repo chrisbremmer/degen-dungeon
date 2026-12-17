@@ -1,0 +1,127 @@
+{
+  "_resourceType": "scene",
+  "id": "a6e41670-0a84-5c31-8ae6-a23c62730dd7",
+  "_index": 0,
+  "type": "ADVENTURE",
+  "name": "Degen Dungeon",
+  "symbol": "scene_title",
+  "x": 0,
+  "y": 0,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "e023d75c-5996-5a5e-94ce-ef70dc5c021e",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [],
+  "spritePaletteIds": [],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "d7f85460-c7b1-5d30-9ac5-119b2428668c",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "a"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "92955352-3bb5-575c-9391-ae5cc6f2d62c",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "b"
+        ],
+        "override": false
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "a4e7864e-d743-5c1c-a136-bcbdb6ab2e3d",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": false
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "08893b6e-84b8-5c3e-a73d-d17d37fa1edc",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_active",
+        "value": {
+          "type": "number",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "6e0ca727-d652-5584-8684-091cb3a511f7",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_mask",
+        "value": {
+          "type": "number",
+          "value": 251
+        }
+      }
+    },
+    {
+      "id": "837c5652-d312-5be3-bef5-eec06ca8f9fc",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_dist",
+        "value": {
+          "type": "number",
+          "value": 1024
+        }
+      }
+    },
+    {
+      "id": "a732f23c-c18f-5b67-950e-2048d143cf48",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_frames",
+        "value": {
+          "type": "number",
+          "value": 8
+        }
+      }
+    },
+    {
+      "id": "2deb67c3-51d4-53d8-a1dc-ee402be8df27",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_ready_frames",
+        "value": {
+          "type": "number",
+          "value": 40
+        }
+      }
+    },
+    {
+      "id": "6207d298-bcb0-5af6-ab18-c4961b3f3c10",
+      "command": "EVENT_OVERLAY_SHOW",
+      "args": {
+        "x": 0,
+        "y": 16,
+        "color": "black"
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f2a+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f52+"
+}

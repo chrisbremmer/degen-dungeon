@@ -8,11 +8,16 @@
  #include "camera.h"
  #include "linked_list.h"
  #include "ui.h"
-@@ -63,6 +64,12 @@
+@@ -63,6 +64,17 @@
          switch (script_runner_update()) {
              case RUNNER_DONE:
              case RUNNER_IDLE: {
-+                // Keep the impact frame in OAM while simulation time stands still.
++                if (dd_next) {
++                    fade_setspeed(1);
++                    fade_out_modal();
++                    vm_exception_code = EXCEPTION_CHANGE_SCENE;
++                    goto change_scene;
++                }
 +                if (dd_hit_pause) {
 +                    --dd_hit_pause;
 +                    wait_vbl_done();
@@ -21,15 +26,17 @@
                  input_update();
                  if (INPUT_SOFT_RESTART) {
                      // kill all threads and clear VM memory
-@@ -74,6 +81,7 @@
+@@ -73,7 +85,8 @@
+                 }
                  if (!VM_ISLOCKED()) {
                      if (joy != 0) events_update();                      // update joypad events (must be the first)
-                     if (!pause_state_update) state_update();                                     // update current scene, depending on its type
-+                    dd_update();
+-                    if (!pause_state_update) state_update();                                     // update current scene, depending on its type
++                    if (!pause_state_update) state_update();
++                    dd_update();                                     // update current scene, depending on its type
                      if ((game_time & 0x0F) == 0x00) timers_update();    // update timers
                      music_events_update();                              // update music events
                  }
-@@ -82,10 +90,10 @@
+@@ -82,10 +95,10 @@
  
                  camera_update();
                  scroll_update();
@@ -41,7 +48,32 @@
                      projectiles_render();                               // render projectiles
                  }
                  ui_update();
-@@ -172,6 +180,7 @@
+@@ -99,7 +112,8 @@
+                 break;
+             }
+             case RUNNER_BUSY: break;
+-            case RUNNER_EXCEPTION: {
++            case RUNNER_EXCEPTION:
++            change_scene: {
+                 UBYTE fade_in = TRUE;
+                 switch (vm_exception_code) {
+                     case EXCEPTION_RESET: {
+@@ -128,7 +142,13 @@
+                         music_init_events(FALSE);
+                         // load scene
+                         far_ptr_t scene;
+-                        ReadBankedFarPtr(&scene, vm_exception_params_offset, vm_exception_params_bank);
++                        if (dd_next) {
++                            scene = dd_destination;
++                            dd_next = 0;
++                            PLAYER.pos.x = PX_TO_SUBPX(72);
++                            PLAYER.pos.y = PX_TO_SUBPX(96);
++                            PLAYER.dir = DIR_UP;
++                        } else ReadBankedFarPtr(&scene, vm_exception_params_offset, vm_exception_params_bank);
+                         fade_in = !(load_scene(scene.ptr, scene.bank, TRUE));
+                         break;
+                     }
+@@ -172,6 +192,7 @@
  
                  player_init();
                  state_init();

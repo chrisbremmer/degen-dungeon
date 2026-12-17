@@ -1,0 +1,161 @@
+{
+  "_resourceType": "scene",
+  "id": "cf34346e-6b5e-5249-8969-d74b814cfcdd",
+  "_index": 4,
+  "type": "ADVENTURE",
+  "name": "Double Down",
+  "symbol": "scene_floor4",
+  "x": 260,
+  "y": 224,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "6c7ed267-e156-532e-bbe4-282c8e907cbb",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [],
+  "spritePaletteIds": [],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "65bd15c0-4657-58aa-b3e0-4b4e8151fb2c",
+      "command": "EVENT_LOAD_PROJECTILE_SLOT",
+      "args": {
+        "slot": 1,
+        "spriteSheetId": "16fe9617-bd5b-5d7e-9119-d69bf9b46044",
+        "spriteStateId": "",
+        "speed": 1.5,
+        "animSpeed": 255,
+        "loopAnim": true,
+        "lifeTime": 2,
+        "initialOffset": 5,
+        "destroyOnHit": true,
+        "collisionGroup": "2",
+        "collisionMask": []
+      }
+    },
+    {
+      "id": "27a136a3-efd0-5740-bbb5-ea199c3f0bb6",
+      "command": "EVENT_LOAD_PROJECTILE_SLOT",
+      "args": {
+        "slot": 0,
+        "spriteSheetId": "f17a753a-5ff5-54bc-aca5-71b883a74d74",
+        "spriteStateId": "",
+        "speed": 3,
+        "animSpeed": 255,
+        "loopAnim": true,
+        "lifeTime": 0.6666666666666666,
+        "initialOffset": 5,
+        "destroyOnHit": true,
+        "collisionGroup": "3",
+        "collisionMask": []
+      }
+    },
+    {
+      "id": "a31d111c-bf37-577b-97eb-1a6c0f7608fa",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "a"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "9df27b0c-b115-5e8f-9963-93b662ed7062",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "b"
+        ],
+        "override": false
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "973114d9-5077-5a7d-b699-c3813b6c0936",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": false
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "199e3a48-86d4-59c9-9b07-a5dd5e89dd2c",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_active",
+        "value": {
+          "type": "number",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "fde12c29-8284-584a-8598-acee7a70eda7",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_mask",
+        "value": {
+          "type": "number",
+          "value": 251
+        }
+      }
+    },
+    {
+      "id": "0eea8ea1-aaea-57d7-b5d4-4f85b04356cb",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_dist",
+        "value": {
+          "type": "number",
+          "value": 1024
+        }
+      }
+    },
+    {
+      "id": "0e3ab9fb-f87a-502a-90f0-ea53ad22e625",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_frames",
+        "value": {
+          "type": "number",
+          "value": 8
+        }
+      }
+    },
+    {
+      "id": "c09529de-08a0-599e-84f7-f0b188a14e1c",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_ready_frames",
+        "value": {
+          "type": "number",
+          "value": 40
+        }
+      }
+    },
+    {
+      "id": "380b3373-3b8e-5335-83b8-611f7dfbc737",
+      "command": "EVENT_OVERLAY_SHOW",
+      "args": {
+        "x": 0,
+        "y": 16,
+        "color": "black"
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f2a+0010+0f4+0010+0f4+0010+0f4+0010+0f4+00a+0f4+002+0f4+00a+0f4+002+0f4+00a+0f2+004+0f4+00a+0f2+004+0f4+002+0f2+00c+0f4+002+0f2+00c+0f4+0010+0f4+0010+0f52+"
+}

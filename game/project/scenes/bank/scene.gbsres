@@ -1,0 +1,161 @@
+{
+  "_resourceType": "scene",
+  "id": "cc3ed523-61ce-5a6d-a0d4-860316946c21",
+  "_index": 7,
+  "type": "ADVENTURE",
+  "name": "The Vault",
+  "symbol": "scene_bank",
+  "x": 260,
+  "y": 448,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "43a6e74e-cd09-5ed4-b98b-000edbac391e",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [],
+  "spritePaletteIds": [],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "de775b09-fe65-51fd-9f1d-e6b2cccb0cd7",
+      "command": "EVENT_LOAD_PROJECTILE_SLOT",
+      "args": {
+        "slot": 1,
+        "spriteSheetId": "8fd7395a-bfd0-5376-a1c3-39261c0f75a1",
+        "spriteStateId": "",
+        "speed": 1.5,
+        "animSpeed": 255,
+        "loopAnim": true,
+        "lifeTime": 2,
+        "initialOffset": 5,
+        "destroyOnHit": true,
+        "collisionGroup": "2",
+        "collisionMask": []
+      }
+    },
+    {
+      "id": "631bf751-2928-5a34-9360-dc09c8a1f54d",
+      "command": "EVENT_LOAD_PROJECTILE_SLOT",
+      "args": {
+        "slot": 0,
+        "spriteSheetId": "f17a753a-5ff5-54bc-aca5-71b883a74d74",
+        "spriteStateId": "",
+        "speed": 3,
+        "animSpeed": 255,
+        "loopAnim": true,
+        "lifeTime": 0.6666666666666666,
+        "initialOffset": 5,
+        "destroyOnHit": true,
+        "collisionGroup": "3",
+        "collisionMask": []
+      }
+    },
+    {
+      "id": "0aba2585-e971-56c6-8a9e-a9d8a13f1242",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "a"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "add06a2d-b7c0-5991-85a0-7cbc9c84a3bf",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "b"
+        ],
+        "override": false
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "9ee3ea47-da2b-5d78-b125-89dd9ccf9ff6",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": false
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "f35a527f-d82d-5815-9306-2f733e8532ae",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_active",
+        "value": {
+          "type": "number",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "ab8388ed-ef4a-50ef-9736-f55c1128bcd3",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_mask",
+        "value": {
+          "type": "number",
+          "value": 251
+        }
+      }
+    },
+    {
+      "id": "b2b701c8-074b-5d08-83e4-da0339b46dd6",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_dist",
+        "value": {
+          "type": "number",
+          "value": 1024
+        }
+      }
+    },
+    {
+      "id": "0ad9404a-9770-5435-ae8a-9eb9c889c48b",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_frames",
+        "value": {
+          "type": "number",
+          "value": 8
+        }
+      }
+    },
+    {
+      "id": "bbb13eba-bb28-5856-aabc-38977ba3fc30",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_ready_frames",
+        "value": {
+          "type": "number",
+          "value": 40
+        }
+      }
+    },
+    {
+      "id": "ba13ab6d-6247-571f-bf73-bd938a878c45",
+      "command": "EVENT_OVERLAY_SHOW",
+      "args": {
+        "x": 0,
+        "y": 16,
+        "color": "black"
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f7a+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f52+"
+}

@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "6c7ed267-e156-532e-bbe4-282c8e907cbb",
+  "name": "Double Down",
+  "symbol": "bg_floor4",
+  "tileColors": "009+012+0012+012+009+012+0210+014+0210+014+0210+014+0210+014+02a+014+022+014+02a+014+022+014+02a+002+024+014+02a+002+024+014+022+002+02c+014+022+002+02c+014+0210+014+0210+012+009+012+0012+012+0031+",
+  "filename": "floor4.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

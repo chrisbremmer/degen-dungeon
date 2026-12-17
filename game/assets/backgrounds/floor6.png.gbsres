@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "bfe1b34e-e782-54cc-9708-4c86d8792f85",
+  "name": "The Last Table",
+  "symbol": "bg_floor6",
+  "tileColors": "009+012+0012+012+009+012+0210+014+0210+014+0210+014+0210+014+024+002+02a+014+024+002+02a+014+024+002+02a+014+024+002+02a+014+02a+014+022+014+02a+014+022+014+0210+014+0210+012+009+012+0012+012+0031+",
+  "filename": "floor6.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

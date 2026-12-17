@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "c6b42ecc-b85f-57f1-905a-9e22f4af171f",
+  "name": "The Ante Room",
+  "symbol": "bg_floor1",
+  "tileColors": "009+012+0012+012+009+012+0210+014+0210+014+0210+014+0210+014+024+002+024+002+024+014+024+002+024+002+024+014+0210+014+0210+014+0210+014+0210+014+0210+014+0210+012+009+012+0012+012+0031+",
+  "filename": "floor1.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

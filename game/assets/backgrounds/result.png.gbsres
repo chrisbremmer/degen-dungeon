@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "eb4ca359-c118-5809-b629-07c92074d7c5",
+  "name": "The Ledger",
+  "symbol": "bg_result",
+  "tileColors": "009+012+001d+01!0012+012+0012+012+0012+012+0012+012+0012+012+0012+012+0012+012+0012+012+0012+012+0012+012+0012+012+0012+01!0031+012+0012+012+009+",
+  "filename": "result.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

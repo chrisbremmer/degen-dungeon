@@ -1,0 +1,127 @@
+{
+  "_resourceType": "scene",
+  "id": "63e48249-1a70-5594-8441-192457c0540e",
+  "_index": 8,
+  "type": "ADVENTURE",
+  "name": "The Ledger",
+  "symbol": "scene_result",
+  "x": 520,
+  "y": 448,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "eb4ca359-c118-5809-b629-07c92074d7c5",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [],
+  "spritePaletteIds": [],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "43c44f58-8e69-5321-93ff-e1f9141bb7a3",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "a"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "b07d7c97-adfc-5d48-ba0e-807da79ccc3c",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "b"
+        ],
+        "override": false
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "30215b8d-663b-5701-bfec-1c0f2f7b1330",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": false
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "441b9d35-2846-5bd0-b147-7286c15c417f",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_active",
+        "value": {
+          "type": "number",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "66a3f637-29aa-5477-b567-d7697a04ae91",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_mask",
+        "value": {
+          "type": "number",
+          "value": 251
+        }
+      }
+    },
+    {
+      "id": "86701983-9a53-5fd4-abda-714b90e98c44",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_dist",
+        "value": {
+          "type": "number",
+          "value": 1024
+        }
+      }
+    },
+    {
+      "id": "72f3bfbf-4f80-5109-a06d-945976b467e1",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_frames",
+        "value": {
+          "type": "number",
+          "value": 8
+        }
+      }
+    },
+    {
+      "id": "4760da88-1418-5b11-bdad-deaea7404bd4",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_ready_frames",
+        "value": {
+          "type": "number",
+          "value": 40
+        }
+      }
+    },
+    {
+      "id": "f0b7e8ab-52ed-5e57-8078-36eb134ecdbb",
+      "command": "EVENT_OVERLAY_SHOW",
+      "args": {
+        "x": 0,
+        "y": 16,
+        "color": "black"
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f2a+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f4+0010+0f52+"
+}

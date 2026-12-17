@@ -7,7 +7,7 @@
 #include "input.h"
 #include "events.h"
 #include "dd_hud.h"
-#include "dd_summary.h"
+#include "dd_gate.h"
 #include "dd_debug.h"
 #include "dd_route.h"
 #include <rand.h>
@@ -19,11 +19,10 @@
 extern UBYTE adv_state, adv_next_state;
 extern UBYTE pause_state_update;
 static UBYTE hurt_timer;
-static UBYTE hp, heat;
+
 static UBYTE spawn_timer, last_damage, enemies_alive;
-static UBYTE drill, wave, wave_delay, kills;
-static UBYTE finished, gate_open;
-UBYTE room_order[6], tier, enemy_set;
+static UBYTE wave, wave_delay;
+static UBYTE gate_open;
 UBYTE dd_hit_pause;
 
 // Actor order is the same in each layout. Indices 1..3 are critters,
@@ -32,14 +31,13 @@ UBYTE dd_hit_pause;
 #define HEALTH_SCALE 1
 typedef struct { UBYTE hp, phase, timer, angle, wait; } foe_t;
 static foe_t foes[POOL_SIZE + 1];
-static UWORD chips;
-static UBYTE dash_invulnerable;
+UBYTE dash_invulnerable;
 static UBYTE aim_direction;
 static UBYTE fire_timer;
 extern projectile_t projectiles[MAX_PROJECTILES];
-static UBYTE sampled[MAX_PROJECTILES];
 
-#include "dd_stress.h"
+
+extern projectile_t *projectiles_inactive_head;
 
 static void spawn(UBYTE id, UBYTE x, UBYTE y) {
     actor_t *a = &actors[id];
@@ -57,35 +55,17 @@ static void spawn(UBYTE id, UBYTE x, UBYTE y) {
 
 static void spawn_wave(void) {
     spawn_timer = 31;
-    if (drill == J_B) {
-        spawn(4, 80, 24);
-        return;
-    }
-    if (drill == J_DOWN) {
-        spawn(6, 80, 24);
-        return;
-    }
-    if (drill == J_RIGHT) {
-        spawn(6, 32, 32);
-        spawn(7, 128, 32);
-        foes[6].wait = foes[7].wait = 60;
-        return;
-    }
-    // Teach the opening shot, then put the second wave's threat on
-    // the flank so that the same firing line cannot cover both waves.
     const UBYTE *ids = encounters[tier][enemy_set][wave-1];
-    spawn(ids[0], wave == 1 ? 32 : 80, wave == 1 ? 40 : 32);
-    spawn(ids[1], 128, 40);
-    spawn(ids[2], wave == 1 ? 80 : 32, wave == 1 ? 32 : 56);
-    if (ids[3]) spawn(ids[3], 32, 64);
+    spawn(ids[0], 32, 32);
+    spawn(ids[1], 128, 32);
+    spawn(ids[2], wave == 1 ? 80 : 32, wave == 1 ? 32 : 64);
+    if (ids[3]) spawn(ids[3], wave == 1 ? 32 : 80, wave == 1 ? 64 : 32);
 }
 
 void dd_init(void) BANKED {
-    stress_init();
+    screen_init();
     dd_hit_pause = last_damage = 0;
-    wave = wave_delay = kills = drill = finished = gate_open = 0;
-    attempts = hits = 0;
-    elapsed = 0;
+    wave = wave_delay = gate_open = 0;
     hurt_timer = enemies_alive = spawn_timer = 0;
     // Keep the pool out of the first scene repaint until the scripts finish.
     if (actors_len == POOL_SIZE + 1) {
@@ -95,13 +75,7 @@ void dd_init(void) BANKED {
         }
         spawn_timer = 31;
     }
-    hp = 6;
-    shuffle(DD_FIXED_SEED, room_order);
-    tier = 0;
-    initrand(DD_FIXED_SEED ? DD_FIXED_SEED : DIV_REG);
-    heat = DD_START_HEAT;
-    chips = 10;
-    dd_hud_init();
+    if (!menu) dd_hud_init();
     dash_invulnerable = FALSE;
     aim_direction = DIR_DOWN;
     fire_timer = 0;
@@ -117,9 +91,6 @@ static UBYTE shots_alive(void) {
 
 static void flick(void) {
     if (shots_alive() >= CHIP_LIMIT || !projectiles_inactive_head) return;
-    // Tag the actual slot. A slow 20th chip can hit after the 21st launches.
-    sampled[projectiles_inactive_head - projectiles] = attempts < 20;
-    if (attempts < 20) ++attempts;
     // GB Studio's direction enum starts at down, its angles start at up.
     projectile_launch(CHIP_SLOT, &PLAYER.pos, (UBYTE)((DIR_UP - aim_direction) * 64));
 }
@@ -152,10 +123,10 @@ static void chase(actor_t *enemy, UBYTE speed, UBYTE retreat) {
 }
 
 // Appendix A: contact and cards share the same gate and recovery.
-static void player_hit(UBYTE amount) {
+void player_hit(UBYTE amount) BANKED {
     if (!hp || dash_invulnerable || hurt_timer) return;
+    heat = bet_live = 0;
     hp = hp > amount ? hp - amount : 0;
-    heat = 0;
     hurt_timer = 60;
     adv_next_state = 2; // Adventure KNOCKBACK_STATE
     if (!hp) {
@@ -169,25 +140,13 @@ static void player_hit(UBYTE amount) {
 
 static void update_pool(void) {
     if (!wave) {
-        room_start = sys_time;
         wave = 1;
-        drill = joypads.joy0 & (J_B | J_DOWN | J_RIGHT | J_UP);
-        if (drill & (drill - 1)) drill = 0;
-        enemy_set = drill != J_UP;
         spawn_wave();
     } else if (wave_delay && !--wave_delay) {
         wave = 2;
         spawn_wave();
     }
     if (spawn_timer) --spawn_timer;
-    // Force both Sharps to finish winding up with all three slots full.
-    if (drill == J_RIGHT && !spawn_timer && foes[6].wait == 90 && foes[6].phase == DD_READY && !card_count()) {
-        upoint16_t origin = { PX_TO_SUBPX(16), PX_TO_SUBPX(40) };
-        for (UBYTE j = 0; j < 3; ++j) {
-            projectile_launch(1, &origin, ANGLE_RIGHT);
-            origin.y += PX_TO_SUBPX(16);
-        }
-    }
     for (UBYTE i = 1; i <= POOL_SIZE; ++i) {
         actor_t *a = &actors[i];
         if (!foes[i].hp) {
@@ -200,7 +159,7 @@ static void update_pool(void) {
             continue;
         }
         if (bb_intersects(&a->bounds, &a->pos, &PLAYER.bounds, &PLAYER.pos)) {
-            player_hit(1);
+            player_hit(room_number >= 4 ? 2 : 1);
             if (!hp) return;
         }
         if (i < 4) chase(a, 16, FALSE);
@@ -220,34 +179,11 @@ static void update_fire(void) {
     fire_timer = 16;
 }
 
-static void finish_room(void) {
-    finished = pause_state_update = TRUE;
-    PLAYER.flags |= ACTOR_FLAG_HIDDEN;
-    for (UBYTE i = 1; i <= POOL_SIZE; ++i) deactivate_actor(&actors[i]);
-    projectiles_init();
-    // Point A at this scene's Start script until the next scene load.
-    input_slots[4] = input_slots[7];
-    dd_hud(hp, heat, chips, FALSE);
-    if (hp) dd_win(kills, chips);
-    else dd_summary(kills, chips, wave);
-}
-
 void dd_update(void) BANKED {
-    if (finished) return;
-    if (dd_stress) {
-        stress_update();
-        update_fire();
-        return;
-    }
-    if (wave && !gate_open && elapsed < 999) {
-        // Include hit pauses, exclude time spent walking to the exit.
-        if ((UWORD)(sys_time - room_start) >= 60) {
-            room_start += 60;
-            ++elapsed;
-        }
-    }
+    if (screen_update()) return;
     if (!hp) {
-        finish_room();
+        projectiles_init();
+        end_run(FALSE);
         return;
     }
     if (hurt_timer) --hurt_timer;
@@ -263,11 +199,12 @@ void dd_update(void) BANKED {
             gate_open = TRUE;
             projectiles_init();
             dd_clear_exit();
+            cleared();
         }
         // The door replaces the centre of the top wall. Trigger when
         // the leading edge of the 14px body reaches its threshold.
         if (PLAYER.pos.y <= PX_TO_SUBPX(24) && PLAYER.pos.x >= PX_TO_SUBPX(64)
-            && PLAYER.pos.x <= PX_TO_SUBPX(80) && INPUT_UP) finish_room();
+            && PLAYER.pos.x <= PX_TO_SUBPX(80) && INPUT_UP) leave();
         return;
     }
     if (hp) update_fire();
@@ -290,7 +227,7 @@ static void damage(UBYTE id, UBYTE amount, point16_t *direction) {
     if (!f->hp) {
         ++kills;
         --enemies_alive;
-        if (!enemies_alive && wave == 1 && (!drill || drill == J_UP)) {
+        if (!enemies_alive && wave == 1) {
             // Hit pause already accounts for three of the 30 display ticks.
             wave_delay = 30 - dd_hit_pause;
         }
@@ -315,11 +252,11 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         UBYTE y = shot->delta_pos.y > 0 ? bottom : top;
         if (tile_col_test_range_x(COLLISION_ALL, y, left, right)) return TRUE;
     }
-    if (dd_stress) return FALSE;
+    if (dd_next || !room_number) return TRUE;
     if (shot->def.collision_group == COLLISION_GROUP_2) {
         if (!hp) return TRUE;
         if (dash_invulnerable || !bb_intersects(&shot->def.bounds, &shot->pos, &PLAYER.bounds, &PLAYER.pos)) return FALSE;
-        player_hit(1);
+        player_hit(room_number >= 4 ? 2 : 1);
         return TRUE;
     }
     if (!hp || spawn_timer) return FALSE;
@@ -333,7 +270,6 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         do { roll = rand(); } while (roll >= 200);
         if (roll % 100 < heat * 10) amount *= 2;
 #endif
-        if (sampled[shot - projectiles]) ++hits;
         damage(i, amount, &shot->delta_pos);
         return TRUE;
     }

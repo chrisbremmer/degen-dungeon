@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "34c08f6a-961e-5365-b8d8-e03f6bbf52c6",
+  "name": "The Velvet Rope",
+  "symbol": "bg_floor3",
+  "tileColors": "009+012+0012+012+009+012+0210+014+0210+014+02a+002+024+014+02a+002+024+014+0210+014+0210+014+024+002+02a+014+024+002+02a+014+02a+014+022+014+02a+014+022+014+0210+014+0210+012+009+012+0012+012+0031+",
+  "filename": "floor3.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}

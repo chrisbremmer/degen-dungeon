@@ -1,0 +1,161 @@
+{
+  "_resourceType": "scene",
+  "id": "f2f9f314-6fc1-5025-a982-b0006e6c7bcc",
+  "_index": 3,
+  "type": "ADVENTURE",
+  "name": "The Velvet Rope",
+  "symbol": "scene_floor3",
+  "x": 0,
+  "y": 224,
+  "width": 20,
+  "height": 18,
+  "backgroundId": "34c08f6a-961e-5365-b8d8-e03f6bbf52c6",
+  "tilesetId": "",
+  "colorModeOverride": "none",
+  "paletteIds": [],
+  "spritePaletteIds": [],
+  "autoFadeSpeed": 1,
+  "script": [
+    {
+      "id": "efda8e64-fabe-5543-a5f2-ebe46a97f319",
+      "command": "EVENT_LOAD_PROJECTILE_SLOT",
+      "args": {
+        "slot": 1,
+        "spriteSheetId": "16fe9617-bd5b-5d7e-9119-d69bf9b46044",
+        "spriteStateId": "",
+        "speed": 1.5,
+        "animSpeed": 255,
+        "loopAnim": true,
+        "lifeTime": 2,
+        "initialOffset": 5,
+        "destroyOnHit": true,
+        "collisionGroup": "2",
+        "collisionMask": []
+      }
+    },
+    {
+      "id": "110b4542-7c71-5db1-bd61-14cdb538cce3",
+      "command": "EVENT_LOAD_PROJECTILE_SLOT",
+      "args": {
+        "slot": 0,
+        "spriteSheetId": "f17a753a-5ff5-54bc-aca5-71b883a74d74",
+        "spriteStateId": "",
+        "speed": 3,
+        "animSpeed": 255,
+        "loopAnim": true,
+        "lifeTime": 0.6666666666666666,
+        "initialOffset": 5,
+        "destroyOnHit": true,
+        "collisionGroup": "3",
+        "collisionMask": []
+      }
+    },
+    {
+      "id": "a0411920-c3b7-5b05-8197-3bce620735bd",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "a"
+        ],
+        "override": true
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "288b6ed6-fe99-57b4-b349-00e4372e17ad",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "b"
+        ],
+        "override": false
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "2cb25f7e-90c4-54e5-8ce6-89cba753029b",
+      "command": "EVENT_SET_INPUT_SCRIPT",
+      "args": {
+        "input": [
+          "start"
+        ],
+        "override": false
+      },
+      "children": {
+        "true": []
+      }
+    },
+    {
+      "id": "73ccdb12-e827-58bc-b8d4-6d81efc9bc88",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_active",
+        "value": {
+          "type": "number",
+          "value": 1
+        }
+      }
+    },
+    {
+      "id": "d3d3f26d-fd57-5d02-987c-06a91de0a96e",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_mask",
+        "value": {
+          "type": "number",
+          "value": 251
+        }
+      }
+    },
+    {
+      "id": "62ce2c20-f0f5-5002-bfa2-dcfb966ad583",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_dist",
+        "value": {
+          "type": "number",
+          "value": 1024
+        }
+      }
+    },
+    {
+      "id": "bc8110cc-7c26-5162-a8ea-da979b490952",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_frames",
+        "value": {
+          "type": "number",
+          "value": 8
+        }
+      }
+    },
+    {
+      "id": "58bbac40-84fb-5b17-94f3-24fa99c37182",
+      "command": "EVENT_ENGINE_FIELD_SET",
+      "args": {
+        "engineFieldKey": "adv_dash_ready_frames",
+        "value": {
+          "type": "number",
+          "value": 40
+        }
+      }
+    },
+    {
+      "id": "f175f413-e039-5e4c-9274-5486bd9503e8",
+      "command": "EVENT_OVERLAY_SHOW",
+      "args": {
+        "x": 0,
+        "y": 16,
+        "color": "black"
+      }
+    }
+  ],
+  "playerHit1Script": [],
+  "playerHit2Script": [],
+  "playerHit3Script": [],
+  "collisions": "0f2a+0010+0f4+0010+0f4+00a+0f2+004+0f4+00a+0f2+004+0f4+0010+0f4+0010+0f4+004+0f2+00a+0f4+004+0f2+00a+0f4+00a+0f4+002+0f4+00a+0f4+002+0f4+0010+0f4+0010+0f52+"
+}

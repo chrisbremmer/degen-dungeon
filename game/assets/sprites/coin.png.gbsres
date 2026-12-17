@@ -1,0 +1,116 @@
+{
+  "_resourceType": "sprite",
+  "id": "8fd7395a-bfd0-5376-a1c3-39261c0f75a1",
+  "name": "Red Coin",
+  "symbol": "sprite_coin",
+  "states": [
+    {
+      "id": "f364d16b-d5d3-504b-84d0-48ca646db159",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "bb159a86-acf1-5511-b9c1-d6dc1bd5b60e",
+          "frames": [
+            {
+              "id": "e97652b1-f1a0-5806-8569-3b34fcc04fdb",
+              "tiles": [
+                {
+                  "id": "96e4cd36-65b3-5f73-9a4e-6a4bd7ceb56a",
+                  "x": 4,
+                  "y": 0,
+                  "sliceX": 4,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 3,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c64d3fa5-b328-593a-a19d-b59bcb095ace",
+          "frames": [
+            {
+              "id": "d885f02d-2520-5260-81d3-439fb1ca71cf",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "a71348d1-1eaf-5d95-8792-e823a8d7e3c7",
+          "frames": [
+            {
+              "id": "07db5899-c2aa-585a-8904-da8c84dd7044",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "fab53bc2-2611-5307-b64b-a3bff2e73034",
+          "frames": [
+            {
+              "id": "448980c2-7ff2-5840-9a04-0f161b5eafe0",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "6dfdefd8-1c85-5a4d-8d95-a22cf5423357",
+          "frames": [
+            {
+              "id": "5b1a0bcc-6eb2-5df5-a590-34c428f9787a",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "458a08ef-997a-52b1-94bb-cf76143c640d",
+          "frames": [
+            {
+              "id": "8631d1ac-eddc-5162-b831-78536300e509",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "75025896-6a15-5bae-a903-4ea9937a1a46",
+          "frames": [
+            {
+              "id": "ade30824-b6f2-58f4-be0c-4334a4256a0d",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "a81dff76-26ee-57f8-97fd-19c43fe1e107",
+          "frames": [
+            {
+              "id": "cdfa0f72-2176-5528-9694-5f23c0fbd022",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 1,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 4,
+  "boundsY": -4,
+  "boundsWidth": 8,
+  "boundsHeight": 8,
+  "animSpeed": 255,
+  "filename": "coin.png",
+  "width": 16,
+  "height": 16,
+  "checksum": "4d2b79a842a45fb11162f5c8ec8d56e8790958d6"
+}

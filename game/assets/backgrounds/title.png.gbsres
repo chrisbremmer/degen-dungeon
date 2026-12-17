@@ -1,0 +1,13 @@
+{
+  "_resourceType": "background",
+  "id": "e023d75c-5996-5a5e-94ce-ef70dc5c021e",
+  "name": "Degen Dungeon",
+  "symbol": "bg_title",
+  "tileColors": "012+006+034+006+014+006+034+006+014+00!03!00!03b+002+014+00!03e+00!014+003+03a+003+014+00!03e+00!014+00!03e+00!014+00!03e+00!012+009+032+0012+032+0012+032+0076+012+0012+012+009+",
+  "filename": "title.png",
+  "width": 20,
+  "height": 18,
+  "imageWidth": 160,
+  "imageHeight": 144,
+  "autoColor": false
+}
