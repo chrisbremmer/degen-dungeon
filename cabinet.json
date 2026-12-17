@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "degen-dungeon",
+  "title": "Degen Dungeon",
+  "platform": "gbc",
+  "status": "development",
+  "version": "0.5",
+  "genre": [
+    "Roguelite"
+  ],
+  "tags": [
+    "Action"
+  ],
+  "description": "The House has your marker. Dodge living dice, flick chips and take on the One-Armed Bandit across five casino floors.",
+  "instructions": "Clear both waves and walk over the reward before heading north. Side bets increase Heat. Aim at the Bandit’s lever when it glows.",
+  "controls": [
+    "D-pad   Move, aim and choose a reward",
+    "A   Confirm or fire chips, hold to keep firing",
+    "B   Dash or decline a bet",
+    "Start   Inspect your build or resume"
+  ],
+  "repository": "https://github.com/chrisbremmer/degen-dungeon",
+  "supportedHardware": [
+    "Game Boy Color",
+    "ModRetro Chromatic"
+  ],
+  "screenshots": [
+    "docs/v05.png"
+  ],
+  "documents": [
+    "README.md",
+    "docs/verification-v05.md",
+    "DESIGN.md"
+  ],
+  "builds": [
+    {
+      "rom": "dist/degen-dungeon-v0.5.gbc",
+      "version": "0.5",
+      "channel": "development",
+      "commit": "7e60b6825d760548f6fcda709ace5d3e19fcd932",
+      "sha256": "72868bc252035cebf6bb878a68f20cf37a7dcfd908d5650a89ba2aa535f7d14e",
+      "tests": "Controller endurance and all nine builds tested in emulator. See verification-v05.md."
+    }
+  ]
+}
