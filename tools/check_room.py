@@ -119,6 +119,26 @@ def cards(rom):
         expect(counts[free+1], 2, "both throw after slots open")
     print("PASS two Sharps defer both throws at three live cards")
 
+def waves(rom):
+    with boot(rom) as g:
+        g.tick(115, True)
+        g.button_press("a")
+        frames = []
+        for _ in range(270):
+            g.tick()
+            frames.append(pose(g))
+        gone = next(i for i in range(55, 220) if not frames[i])
+        kill = gone - 4  # The hurt pose holds for the impact and three paused frames.
+        expect(frames[kill:gone], [frames[kill]]*4, "last impact and hit pause")
+        assert len(frames[kill]) == 2 and frames[kill-1] != frames[kill]
+        spawn = next(i for i in range(gone, 250) if frames[i])
+        expect(spawn - kill, 30, "wave 2 delay from lethal hit")
+        blink = frames[spawn:spawn+30]
+        expect(set(blink), {(), frames[spawn]}, "wave two blinks in place")
+        expect(len(frames[spawn]), 6, "three wave two enemies")
+        assert frames[spawn+30] not in blink
+    print("PASS wave two arrives 30 frames after the last hit and blinks for 30")
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, default=ROM)
@@ -127,3 +147,4 @@ if __name__ == "__main__":
     pool(data)
     die(data)
     cards(data)
+    waves(data)

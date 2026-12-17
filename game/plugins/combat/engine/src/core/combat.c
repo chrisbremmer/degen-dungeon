@@ -18,7 +18,7 @@ extern UBYTE pause_state_update;
 static UBYTE hurt_timer;
 static UBYTE hp, heat;
 static UBYTE spawn_timer, last_damage, enemies_alive;
-static UBYTE drill;
+static UBYTE drill, wave, wave_delay, kills;
 UBYTE dd_hit_pause;
 
 // Actor order is the same in each layout. Indices 1..3 are critters,
@@ -50,8 +50,6 @@ static void spawn(UBYTE id, UBYTE x, UBYTE y) {
 
 static void spawn_wave(void) {
     spawn_timer = 31;
-    // Optional drills on restart for checking exact timings in the ROM.
-    drill = joypads.joy0 & (J_B | J_DOWN | J_RIGHT);
     if (drill == J_B) {
         spawn(4, 80, 24);
         return;
@@ -68,12 +66,15 @@ static void spawn_wave(void) {
     }
     spawn(1, 32, 40);
     spawn(2, 128, 40);
-    spawn(3, 80, 32);
+    // Tier 1 set B by default. Hold Up on entry for set A.
+    if (drill == J_UP) spawn(wave == 1 ? 3 : 6, 80, 32);
+    else spawn(wave == 1 ? 6 : 4, 80, 32);
 }
 
 void dd_init(void) BANKED {
     stress_init();
     dd_hit_pause = last_damage = 0;
+    wave = wave_delay = kills = drill = 0;
     hurt_timer = enemies_alive = spawn_timer = 0;
     // Keep the pool out of the first scene repaint until the scripts finish.
     if (actors_len == POOL_SIZE + 1) {
@@ -151,7 +152,15 @@ static void player_hit(UBYTE amount) {
 #include "dd_attacks.h"
 
 static void update_pool(void) {
-    if (spawn_timer == 31) spawn_wave();
+    if (!wave) {
+        wave = 1;
+        drill = joypads.joy0 & (J_B | J_DOWN | J_RIGHT | J_UP);
+        if (drill & (drill - 1)) drill = 0;
+        spawn_wave();
+    } else if (wave_delay && !--wave_delay) {
+        wave = 2;
+        spawn_wave();
+    }
     if (spawn_timer) --spawn_timer;
     // Force both Sharps to finish winding up with all three slots full.
     if (drill == J_RIGHT && !spawn_timer && foes[6].wait == 90 && foes[6].phase == DD_READY && !card_count()) {
@@ -168,7 +177,7 @@ static void update_pool(void) {
             continue;
         }
         if (spawn_timer) {
-            if (spawn_timer & 4) a->flags |= ACTOR_FLAG_HIDDEN;
+            if ((spawn_timer - 1) & 4 && spawn_timer < 29) a->flags |= ACTOR_FLAG_HIDDEN;
             else a->flags &= ~ACTOR_FLAG_HIDDEN;
             continue;
         }
@@ -228,7 +237,12 @@ static void damage(UBYTE id, UBYTE amount, point16_t *direction) {
     actor_set_frames(enemy, 12, 13); // Hurt
     dd_hit_pause = 3;
     if (!f->hp) {
+        ++kills;
         --enemies_alive;
+        if (!enemies_alive && wave == 1 && (!drill || drill == J_UP)) {
+            // Hit pause already accounts for three of the 30 display ticks.
+            wave_delay = 30 - dd_hit_pause;
+        }
         f->phase = f->timer = f->wait = f->angle = 0;
         if (heat < 5) ++heat;
         if (chips < 999) ++chips;

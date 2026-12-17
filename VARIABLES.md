@@ -13,7 +13,8 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `spawn_timer` | 31 requests initial setup, 30 to 1 are harmless blink frames, 0 enables combat. |
 | `foes[1..7]` | Actor indices 1–3 are critters, 4–5 dice and 6–7 sharps. Each stores `hp` (zero when inactive), `phase`, phase `timer`, locked `angle` and elapsed attack `wait` (initially 0–60). |
 | `enemies_alive` | Number of live pool entries, incremented on spawn and decremented once per kill. |
-| `drill` | Button held during room setup. B isolates the Die, Down isolates a Sharp, Right synchronizes two Sharps with three live test cards. |
+| `drill` | Button held during room setup. Up selects set A instead of B. B isolates the Die, Down isolates a Sharp, Right synchronizes two Sharps with three live test cards. |
+| `wave`, `wave_delay`, `kills` | Wave 0 initializes the encounter, then waves 1 and 2 use the same pool. The delay counts the remaining ticks after hit pause. Kills count once per defeated enemy. |
 | `card_count()` | Counts group 2 in the live projectile pool before each throw. A fourth card must wait. |
 | `HEALTH_SCALE` | Enemy health multiplier, currently 1 pending room timing on hardware. |
 | `last_damage` | Most recent accepted enemy hit, reset on room entry. |
