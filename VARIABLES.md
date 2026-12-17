@@ -22,6 +22,7 @@ Game logic lives in the combat engine plugin. No editor-global variables are req
 | --- | --- |
 | `aim_direction`, `fire_timer` | Held aim, 16-frame repeat interval. |
 | `dash_invulnerable`, `hurt_timer` | Eight active dash frames, 60-frame recovery after damage. |
+| `cold_bonus`, `adv_dash_cooldown_timer` | Cold Read clears the Adventure cooldown, then adds two damage on the next successful shot. |
 | `wave`, `wave_delay`, `spawn_timer` | Current wave, delay after hit pause, then 30 blinking frames. |
 | `foes[1..7]`, `enemies_alive` | Three critters, two dice and two sharps. Each stores hp, attack phase, timer, angle and elapsed wait. |
 | `last_damage`, `dd_hit_pause`, `gate_open` | Last accepted hit, three frozen frames, one-time completion flag. |

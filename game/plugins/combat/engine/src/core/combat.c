@@ -33,7 +33,8 @@ UBYTE dd_hit_pause;
 typedef struct { UBYTE hp, phase, timer, angle, wait, blink, charmed, immune,
     gilded, raked, pierce, dashed, status; } foe_t;
 foe_t foes[POOL_SIZE + 1];
-UBYTE dash_invulnerable;
+UBYTE dash_invulnerable, cold_bonus;
+extern UBYTE adv_dash_cooldown_timer;
 UBYTE dd_tint[8];
 UBYTE crit_enabled = DD_CRITS_ON, show_damage = DD_SHOW_DAMAGE;
 static UBYTE piercing[MAX_PROJECTILES];
@@ -69,6 +70,7 @@ static void spawn_wave(void) {
 
 void dd_init(void) BANKED {
     screen_init();
+    if (!room_number || room_number == 1) cold_bonus = 0;
     memset(dd_tint, 0, sizeof(dd_tint));
     dd_hit_pause = last_damage = 0;
     wave = wave_delay = gate_open = 0;
@@ -162,6 +164,31 @@ void player_hit(UBYTE amount) BANKED {
 
 #include "dd_attacks.h"
 
+static void damage(UBYTE id, UBYTE amount, point16_t *direction);
+
+void cold_read(void) BANKED {
+    if (dash_slot != 2) return;
+    adv_dash_cooldown_timer = 0;
+    cold_bonus = 1;
+}
+
+static void cross_enemy(UBYTE i, foe_t *f) {
+    if (dash_slot == 2 && f->phase == DD_ROLL) cold_read();
+    if (f->dashed) return;
+    f->dashed = TRUE;
+    if (dash_slot == 1) {
+        point16_t push = {0,0};
+        if (PLAYER.dir == DIR_LEFT) push.x = -1;
+        if (PLAYER.dir == DIR_RIGHT) push.x = 1;
+        if (PLAYER.dir == DIR_UP) push.y = -1;
+        if (PLAYER.dir == DIR_DOWN) push.y = 1;
+        damage(i, 2, &push);
+    } else if (dash_slot == 3 && !f->raked) {
+        f->raked = TRUE;
+        chips = chips > 997 ? 999 : chips + 2;
+    }
+}
+
 static void update_pool(void) {
     if (!wave) {
         wave = 1;
@@ -186,8 +213,12 @@ static void update_pool(void) {
             else a->flags &= ~ACTOR_FLAG_HIDDEN;
             continue;
         }
+        if (!dash_invulnerable) f->dashed = FALSE;
         if (bb_intersects(&a->bounds, &a->pos, &PLAYER.bounds, &PLAYER.pos)) {
-            player_hit(room_number >= 4 ? 2 : 1);
+            if (dash_invulnerable) {
+                cross_enemy(i, f);
+                if (!f->hp) continue;
+            } else player_hit(room_number >= 4 ? 2 : 1);
             if (!hp) return;
         }
         if (i < 4) chase(a, 16, FALSE);
@@ -288,7 +319,11 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
     if (dd_next || !room_number) return TRUE;
     if (shot->def.collision_group == COLLISION_GROUP_2) {
         if (!hp) return TRUE;
-        if (dash_invulnerable || !bb_intersects(&shot->def.bounds, &shot->pos, &PLAYER.bounds, &PLAYER.pos)) return FALSE;
+        if (!bb_intersects(&shot->def.bounds, &shot->pos, &PLAYER.bounds, &PLAYER.pos)) return FALSE;
+        if (dash_invulnerable) {
+            cold_read();
+            return FALSE;
+        }
         player_hit(room_number >= 4 ? 2 : 1);
         return TRUE;
     }
@@ -300,6 +335,7 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         UBYTE through = piercing[shot - projectiles];
         if (through && f->pierce) continue;
         UBYTE amount = (attack_slot == 1 && dash_slot == 1) ? 3 : 2;
+        if (cold_bonus) { amount += 2; cold_bonus = 0; }
         if (crit_enabled && heat) {
             UBYTE roll;
             do { roll = rand(); } while (roll >= 200);
