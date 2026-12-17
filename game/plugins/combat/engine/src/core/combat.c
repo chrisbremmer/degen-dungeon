@@ -9,6 +9,7 @@
 #include "dd_hud.h"
 #include "dd_gate.h"
 #include "dd_boss.h"
+#include "dd_audio.h"
 #include "dd_debug.h"
 #include "dd_route.h"
 #include <rand.h>
@@ -80,6 +81,8 @@ static void spawn_wave(void) {
 
 void dd_init(void) BANKED {
     screen_init();
+    song(menu == DD_TITLE ? SONG_TITLE : menu == DD_SUMMARY ? (won ? SONG_WIN : SONG_BUST)
+        : layout == 6 ? SONG_BOSS : SONG_FLOOR);
     if (!room_number || room_number == 1) cold_bonus = 0;
     memset(dd_tint, 0, sizeof(dd_tint));
     dd_hit_pause = last_damage = 0;
@@ -111,6 +114,7 @@ static void flick(void) {
     if (shots_alive() >= CHIP_LIMIT || !projectiles_inactive_head) return;
     // GB Studio's direction enum starts at down, its angles start at up.
     piercing[projectiles_inactive_head - projectiles] = attack_slot == 1 && heat >= 3;
+    sfx(SFX_SHOT);
     projectile_launch(CHIP_SLOT, &PLAYER.pos, (UBYTE)((DIR_UP - aim_direction) * 64));
 }
 
@@ -161,6 +165,7 @@ static void chase(actor_t *enemy, UBYTE speed, UBYTE retreat) {
 // Appendix A: contact and cards share the same gate and recovery.
 void player_hit(UBYTE amount) BANKED {
     if (!hp || dash_invulnerable || hurt_timer) return;
+    sfx(bet_live ? SFX_BET_LOST : SFX_HURT);
     heat = bet_live = 0;
     hp = hp > amount ? hp - amount : 0;
     hurt_timer = 60;
@@ -194,6 +199,7 @@ static void cross_enemy(UBYTE i, foe_t *f) {
         if (PLAYER.dir == DIR_DOWN) push.y = 1;
         damage(i, 2, &push);
     } else if (dash_slot == 3 && !f->raked) {
+        sfx(SFX_CHIP);
         f->raked = TRUE;
         chips = chips > 997 ? 999 : chips + 2;
     }
@@ -256,6 +262,7 @@ static void update_fire(void) {
 }
 
 void dd_update(void) BANKED {
+    music_tick();
     if (screen_update()) {
         if (menu == DD_PLAY && !dd_next) dd_hud(hp, heat, show_damage ? last_damage : chips, bet_live);
         return;
@@ -268,6 +275,7 @@ void dd_update(void) BANKED {
     if (hurt_timer) --hurt_timer;
     if (hurt_timer & 2) PLAYER.flags |= ACTOR_FLAG_HIDDEN;
     else PLAYER.flags &= ~ACTOR_FLAG_HIDDEN;
+    if (adv_state == 1 && !dash_invulnerable) sfx(SFX_DASH);
     dash_invulnerable = (adv_state == 1); // DASH_STATE, including the eighth movement frame
     if (layout == 6) {
         if (!wave) {
@@ -314,6 +322,7 @@ void dd_update(void) BANKED {
 static void damage(UBYTE id, UBYTE amount, point16_t *direction) {
     actor_t *enemy = &actors[id];
     foe_t *f = &foes[id];
+    sfx(SFX_HIT);
     last_damage = amount;
     if (layout == 6 && id == 4) {
         boss_hit(amount);
@@ -328,6 +337,7 @@ static void damage(UBYTE id, UBYTE amount, point16_t *direction) {
     actor_set_frames(enemy, 12, 13); // Hurt
     dd_hit_pause = 3;
     if (!f->hp) {
+        sfx(SFX_KILL);
         ++kills;
         --enemies_alive;
         if (layout != 6 && !enemies_alive && wave == 1) {
@@ -382,7 +392,10 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         if (crit_enabled && heat) {
             UBYTE roll;
             do { roll = rand(); } while (roll >= 200);
-            if (roll % 100 < heat * 10) amount *= 2;
+            if (roll % 100 < heat * 10) {
+                amount *= 2;
+                sfx(SFX_CRIT);
+            }
         }
         if (lever && glow_timer) amount *= 2;
         damage(i, amount, &shot->delta_pos);

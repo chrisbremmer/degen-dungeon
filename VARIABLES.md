@@ -44,3 +44,8 @@ Game logic lives in the combat engine plugin. No editor-global variables are req
 | `boss_state`, `boss_timer`, `boss_jackpot`, `volleys_left` | Spin, tell, volley, mark, landing or glow, frame counter, second attack and coin waves. |
 | `glow_timer`, `lever_flash`, `carpet[3][2][4]` | Double damage window, hit pose, original tiles and attributes below bar shadows. |
 
+
+## Sound
+
+`audio_ready` initializes the CGB sound hardware once. `tune`, `bar_index`, `beat` and `ticks_left` follow the score, while `bass_gate` sets the length of a bass note. `effect`, `effect_step` and `fx_wait` schedule short sound effects on the first pulse and noise channels.
+

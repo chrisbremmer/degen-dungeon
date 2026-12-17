@@ -1,6 +1,7 @@
 #pragma bank 255
 
 #include "dd_boss.h"
+#include "dd_audio.h"
 #include "actor.h"
 #include "combat.h"
 #include "macro.h"
@@ -50,6 +51,7 @@ static void strip(UBYTE x, UBYTE step) {
 
 static void roll_reels(void) {
     if (boss_timer & 3u) return;
+    if (!(boss_timer & 7u)) sfx(SFX_REEL);
     if (++reel_step == 6) reel_step = 0;
     strip(6, reel_step);
     strip(9, (reel_step + 2) % 6);
@@ -122,6 +124,7 @@ static UBYTE choose_result(void) {
 }
 
 static void show_result(UBYTE result) {
+    if (boss_jackpot) sfx(SFX_JACKPOT);
     reel_result = result;
     boss_state = BANDIT_TELL;
     boss_timer = 24;

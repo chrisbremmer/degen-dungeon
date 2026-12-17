@@ -6,6 +6,7 @@
 #include "ui.h"
 #include "system.h"
 #include "dd_debug.h"
+#include "dd_audio.h"
 #include "dd_route.h"
 #include "dd_economy.h"
 
@@ -110,6 +111,7 @@ static void resume_play(void) {
 
 
 static void offer(UBYTE kind, UBYTE swap) {
+    sfx(SFX_DEAL);
     UBYTE slot = kind == DD_ATTACK ? attack_slot : dash_slot;
     offer_mask = 7;
     replacing = swap ? kind : 0;
@@ -121,6 +123,7 @@ static void offer(UBYTE kind, UBYTE swap) {
 }
 
 static void select_boon(UBYTE mode) {
+    sfx(SFX_DEAL);
     equip(mode == DD_ATTACK ? &attack_slot : &dash_slot, choice + 1);
     replacing = 0;
     resume_play();
@@ -155,6 +158,7 @@ static void reward_input(void) {
                 return;
             }
             if (choice == 2) credit(10);
+            sfx(choice == 2 ? SFX_CHIP : SFX_DEAL);
             resume_play();
         } else if (menu == DD_SLOT) {
             if (choice ? dash_slot : attack_slot) offer(choice ? DD_DASH : DD_ATTACK, TRUE);
@@ -205,7 +209,7 @@ UBYTE screen_update(void) BANKED {
             break;
         case DD_BET:
             if (INPUT_A_PRESSED || INPUT_B_PRESSED) {
-                if (INPUT_A_PRESSED) take_bet();
+                if (INPUT_A_PRESSED) { take_bet(); sfx(SFX_BET); }
                 advance();
             }
             break;
@@ -224,6 +228,7 @@ UBYTE screen_update(void) BANKED {
 
 void cleared(void) BANKED {
     rooms_cleared = room_number;
+    sfx(bet_live ? SFX_BET_WON : SFX_DOOR);
     pay_bet();
     reward_pending = TRUE;
     dd_prompt();
