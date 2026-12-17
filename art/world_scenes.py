@@ -77,6 +77,13 @@ def stage():
     cfg = json.loads((ROOT / 'game/project/settings.gbsres').read_text())
     cfg.update(startSceneId=uid('title'), startX=9, startY=12, startDirection='up')
     cfg['defaultSpritePaletteIds'][4] = uid('boss-palette')
+    for index, label, colors in [
+        (5,'Charm',['FF8288','E5063F','E5063F','440A35']),
+        (6,'Gilded',['FFF9B7','FFBD19','FFBD19','511627'])]:
+        key = label.lower()
+        cfg['defaultSpritePaletteIds'][index] = uid(key)
+        write(PROJECT / f'palettes/{key}.gbsres', dict(
+            _resourceType='palette', id=uid(key), name=label, colors=colors))
     write(PROJECT / 'settings.gbsres',cfg)
     write(PROJECT / 'palettes/boss.gbsres',dict(
         _resourceType='palette', id=uid('boss-palette'),name='House Gold',

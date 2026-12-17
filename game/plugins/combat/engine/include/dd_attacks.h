@@ -34,8 +34,15 @@ static UBYTE roll_step(actor_t *a, UBYTE angle) {
     return move_enemy(a, x, y);
 }
 
+static UBYTE skip_attack(foe_t *f) {
+    if (!f->charmed) return FALSE;
+    f->charmed = f->wait = f->status = 0;
+    f->immune = 180;
+    return TRUE;
+}
+
 static void die_update(actor_t *a, foe_t *f) {
-    if (f->phase == DD_READY && f->wait >= 90) {
+    if (f->phase == DD_READY && f->wait >= 90 && !skip_attack(f)) {
         f->angle = aim_octant(a);
         f->phase = DD_TELL;
         f->timer = 24;
@@ -78,7 +85,7 @@ static UBYTE card_count(void) {
 
 static void sharp_update(actor_t *a, foe_t *f) {
     // 90 frames between the throw and the next 30-frame windup.
-    if (f->phase == DD_READY && f->wait >= 90) {
+    if (f->phase == DD_READY && f->wait >= 90 && !skip_attack(f)) {
         f->phase = DD_TELL;
         f->timer = 30;
     }

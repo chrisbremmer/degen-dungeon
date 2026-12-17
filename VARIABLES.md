@@ -25,7 +25,10 @@ Game logic lives in the combat engine plugin. No editor-global variables are req
 | `wave`, `wave_delay`, `spawn_timer` | Current wave, delay after hit pause, then 30 blinking frames. |
 | `foes[1..7]`, `enemies_alive` | Three critters, two dice and two sharps. Each stores hp, attack phase, timer, angle and elapsed wait. |
 | `last_damage`, `dd_hit_pause`, `gate_open` | Last accepted hit, three frozen frames, one-time completion flag. |
-| `dd_prev_hp`, `dd_prev_heat`, `dd_prev_chips`, `dd_prev_stress` | Cached HUD values, invalidated on room entry. |
+| `dd_prev_hp`, `dd_prev_heat`, `dd_prev_chips`, `dd_prev_bet`, `dd_prev_max` | Cached HUD values, invalidated on room entry. |
+| `foes[].blink, charmed, immune, gilded, raked, pierce, dashed, status` | Individual spawn protection, skipped attack, 180-frame immunity, 90-frame gold, theft, 20-frame piercing lockout, dash contact, current palette. |
+| `dd_tint[8]`, `piercing[5]` | Sprite palette override by actor and piercing decision at chip launch. |
+| `fixed_seed`, `crit_enabled`, `show_damage` | ROM defaults overridable in emulator RAM before each test. |
 
 [Development flags](game/plugins/combat/engine/include/dd_debug.h) set seed, critical hits, Heat, last damage display and forced reel.
 

@@ -11,6 +11,7 @@
 #include "dd_debug.h"
 #include "dd_route.h"
 #include <rand.h>
+#include <string.h>
 
 // One hardware pool. Slot 0 is Chip Flick, slot 1 is reserved for enemy cards.
 #define CHIP_SLOT 0
@@ -29,9 +30,13 @@ UBYTE dd_hit_pause;
 // 4..5 dice and 6..7 sharps. Index zero is reserved for the player.
 #define POOL_SIZE 7
 #define HEALTH_SCALE 1
-typedef struct { UBYTE hp, phase, timer, angle, wait; } foe_t;
+typedef struct { UBYTE hp, phase, timer, angle, wait, blink, charmed, immune,
+    gilded, raked, pierce, dashed, status; } foe_t;
 foe_t foes[POOL_SIZE + 1];
 UBYTE dash_invulnerable;
+UBYTE dd_tint[8];
+UBYTE crit_enabled = DD_CRITS_ON, show_damage = DD_SHOW_DAMAGE;
+static UBYTE piercing[MAX_PROJECTILES];
 static UBYTE aim_direction;
 static UBYTE fire_timer;
 extern projectile_t projectiles[MAX_PROJECTILES];
@@ -42,8 +47,8 @@ extern projectile_t *projectiles_inactive_head;
 static void spawn(UBYTE id, UBYTE x, UBYTE y) {
     actor_t *a = &actors[id];
     foe_t *f = &foes[id];
+    memset(f, 0, sizeof(*f));
     f->hp = ((id == 4 || id == 5) ? 6 : 4) * HEALTH_SCALE;
-    f->phase = f->timer = f->angle = 0;
     f->wait = rand() % 61;
     a->pos.x = PX_TO_SUBPX(x - 8);
     a->pos.y = PX_TO_SUBPX(y);
@@ -64,6 +69,7 @@ static void spawn_wave(void) {
 
 void dd_init(void) BANKED {
     screen_init();
+    memset(dd_tint, 0, sizeof(dd_tint));
     dd_hit_pause = last_damage = 0;
     wave = wave_delay = gate_open = 0;
     hurt_timer = enemies_alive = spawn_timer = 0;
@@ -92,6 +98,7 @@ static UBYTE shots_alive(void) {
 static void flick(void) {
     if (shots_alive() >= CHIP_LIMIT || !projectiles_inactive_head) return;
     // GB Studio's direction enum starts at down, its angles start at up.
+    piercing[projectiles_inactive_head - projectiles] = attack_slot == 1 && heat >= 3;
     projectile_launch(CHIP_SLOT, &PLAYER.pos, (UBYTE)((DIR_UP - aim_direction) * 64));
 }
 
@@ -170,6 +177,10 @@ static void update_pool(void) {
             if (a->flags & ACTOR_FLAG_ACTIVE) deactivate_actor(a);
             continue;
         }
+        foe_t *f = &foes[i];
+        if (f->immune) --f->immune;
+        if (f->pierce) --f->pierce;
+        if (f->gilded && !--f->gilded) f->status = 0;
         if (spawn_timer) {
             if ((spawn_timer - 1) & 4 && spawn_timer < 29) a->flags |= ACTOR_FLAG_HIDDEN;
             else a->flags &= ~ACTOR_FLAG_HIDDEN;
@@ -182,6 +193,7 @@ static void update_pool(void) {
         if (i < 4) chase(a, 16, FALSE);
         else if (i < 6) die_update(a, &foes[i]);
         else sharp_update(a, &foes[i]);
+        dd_tint[i] = f->status;
     }
 }
 
@@ -198,7 +210,7 @@ static void update_fire(void) {
 
 void dd_update(void) BANKED {
     if (screen_update()) {
-        if (menu == DD_PLAY && !dd_next) dd_hud(hp, heat, DD_SHOW_DAMAGE ? last_damage : chips, bet_live);
+        if (menu == DD_PLAY && !dd_next) dd_hud(hp, heat, show_damage ? last_damage : chips, bet_live);
         return;
     }
     if (!hp) {
@@ -211,7 +223,7 @@ void dd_update(void) BANKED {
     else PLAYER.flags &= ~ACTOR_FLAG_HIDDEN;
     dash_invulnerable = (adv_state == 1); // DASH_STATE, including the eighth movement frame
     update_pool();
-    dd_hud(hp, heat, DD_SHOW_DAMAGE ? last_damage : chips, bet_live);
+    dd_hud(hp, heat, show_damage ? last_damage : chips, bet_live);
     // Check only after the projectile pass that landed the final hit.
     // A simultaneous lethal card must settle as a bust before a clear.
     if (hp && !enemies_alive && !wave_delay) {
@@ -250,9 +262,11 @@ static void damage(UBYTE id, UBYTE amount, point16_t *direction) {
             // Hit pause already accounts for three of the 30 display ticks.
             wave_delay = 30 - dd_hit_pause;
         }
-        f->phase = f->timer = f->wait = f->angle = 0;
+        chips += f->gilded ? 4 : 1;
+        if (chips > 999) chips = 999;
+        memset(f, 0, sizeof(*f));
+        dd_tint[id] = 0;
         if (heat < 5) ++heat;
-        if (chips < 999) ++chips;
     }
 }
 
@@ -282,15 +296,28 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
     for (UBYTE i = 1; i <= POOL_SIZE; ++i) {
         actor_t *a = &actors[i];
         if (!foes[i].hp || !bb_intersects(&shot->def.bounds, &shot->pos, &a->bounds, &a->pos)) continue;
-        UBYTE amount = 2;
-#if DD_CRITS_ON
-        // Reject the incomplete bucket so each percentage is equally likely.
-        UBYTE roll;
-        do { roll = rand(); } while (roll >= 200);
-        if (roll % 100 < heat * 10) amount *= 2;
-#endif
+        foe_t *f = &foes[i];
+        UBYTE through = piercing[shot - projectiles];
+        if (through && f->pierce) continue;
+        UBYTE amount = (attack_slot == 1 && dash_slot == 1) ? 3 : 2;
+        if (crit_enabled && heat) {
+            UBYTE roll;
+            do { roll = rand(); } while (roll >= 200);
+            if (roll % 100 < heat * 10) amount *= 2;
+        }
         damage(i, amount, &shot->delta_pos);
-        return TRUE;
+        if (f->hp) {
+            if (attack_slot == 2 && !f->immune) {
+                f->charmed = TRUE;
+                f->status = 5;
+            } else if (attack_slot == 3) {
+                f->gilded = 90;
+                f->status = 6;
+            }
+            dd_tint[i] = f->status;
+            if (through) f->pierce = 20;
+        }
+        if (!through) return TRUE;
     }
     return FALSE;
 }

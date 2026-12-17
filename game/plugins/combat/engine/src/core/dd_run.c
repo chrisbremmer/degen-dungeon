@@ -24,6 +24,7 @@ static const far_ptr_t scenes[] = {
     TO_FAR_PTR_T(scene_floor4), TO_FAR_PTR_T(scene_floor5), TO_FAR_PTR_T(scene_floor6),
     TO_FAR_PTR_T(scene_bank), TO_FAR_PTR_T(scene_title), TO_FAR_PTR_T(scene_result)
 };
+UBYTE fixed_seed = DD_FIXED_SEED;
 UBYTE hp, max_hp, heat, room_number, bet_live, attack_slot, dash_slot;
 UBYTE menu, choice, offer_mask, won, rooms_cleared, kills, replacing;
 UWORD chips, best_cashout;
@@ -64,7 +65,7 @@ static void advance(void) {
 }
 
 static void begin(void) {
-    UBYTE seed = DD_FIXED_SEED ? DD_FIXED_SEED : (UBYTE)sys_time;
+    UBYTE seed = fixed_seed ? fixed_seed : (UBYTE)sys_time;
     initrand(seed);
     shuffle(seed, room_order);
     hp = max_hp = 6;

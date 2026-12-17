@@ -1,0 +1,32 @@
+--- a/src/core/actor.c
++++ b/src/core/actor.c
+@@ -166,6 +166,7 @@
+     }
+ }
+ 
++extern UBYTE dd_tint[8];
+ void actors_render(void) NONBANKED {
+     UBYTE _save = CURRENT_BANK;
+     static actor_t *actor;
+@@ -243,6 +244,7 @@
+         SWITCH_ROM(actor->sprite.bank);
+         spritesheet_t *sprite = actor->sprite.ptr;
+ 
++        UBYTE base = allocated_hardware_sprites;
+         allocated_hardware_sprites += move_metasprite(
+             *(sprite->metasprites + actor->frame),
+             actor->base_tile,
+@@ -250,6 +252,13 @@
+             screen_x,
+             screen_y
+         );
++        // Keep flags and flip bits intact in this frame's double buffer.
++        UBYTE tint = dd_tint[actor - actors];
++        if (tint) {
++            OAM_item_t *oam = (OAM_item_t *)((UWORD)__render_shadow_OAM << 8);
++            for (; base < allocated_hardware_sprites; ++base)
++                oam[base].prop = (oam[base].prop & 0xf8u) | tint;
++        }
+     }
+ 
+     SWITCH_ROM(_save);

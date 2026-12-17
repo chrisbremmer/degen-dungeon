@@ -16,6 +16,7 @@ class Game:
         self.g.set_emulation_speed(0)
         self.m = self.g.memory
         self.tick(160)
+        self.put(fixed_seed=17,crit_enabled=0)
     def tick(self,n=1):
         self.g.tick(n, True)
     def key(self,k,frames=32):
@@ -49,7 +50,7 @@ class Game:
     def close(self):
         self.g.stop(save=False)
 
-FOE_SIZE=5
+FOE_SIZE=13
 
 def route(path):
     t = Game(path)
@@ -119,5 +120,14 @@ if __name__ == "__main__":
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("--rom",type=Path,default=ROM)
     path=parser.parse_args().rom
+    first = []
+    for seed in (1,2):
+        t = Game(path)
+        t.put(fixed_seed=seed)
+        t.key("a",100)
+        first.append(t.read("layout"))
+        t.close()
+    expect(len(set(first)),2,"two different first rooms")
+    print("PASS first rooms for seeds 1 and 2",first)
     route(path)
     combat(path)
