@@ -1,65 +1,38 @@
 # Degen Dungeon
 
-**Milestone 2 · Enemies and waves** · Game Boy Color only · GB Studio 4.3.2
+**Version 0.5 · Game Boy Color · GB Studio 4.3.2**
 
-Survive two waves in the Ante Room. Watch for a raised card and step out of its path. When the die shakes, move sideways. It commits to the direction it chose at the start of the shake. Use the pause after its roll to shoot back. Clear the room and walk up through the gold arrow.
+The House has your marker. Clear five casino floors, break the One-Armed Bandit and take your winnings upstairs. The Regular has a bathrobe, a stack of ten chips and a very good feeling about this one.
 
-![Native ROM replay of set A, including the dash to the last Card Sharp](docs/milestone-2.gif)
+[Download the 128 KiB ROM](dist/degen-dungeon-v0.5.gbc) · [GB Studio project](game/project.gbsproj) · [Device checklist and tests](docs/verification-v05.md)
 
-| Chromatic | Keyboard | Action |
+![Title, combat, attack choice, side bet, bar cart and Bandit in the native ROM](docs/v05.png)
+
+| Chromatic | Browser | Action |
 | --- | --- | --- |
-| D-pad | Arrows | Walk in eight directions and turn to aim |
-| A | Z | Shoot, hold to lock aim while moving, or retry on the scorecard |
-| B | X | Dash through enemies and cards |
-| Start | Enter | Restart the room |
-| Select | Shift | Switch between the Ante Room and the Pressure Table |
+| D-pad | Arrows | Move in eight directions. Tap a cardinal direction to aim. Use up and down in menus. |
+| A | Z | Start, confirm or flick a chip. Hold to keep firing in the same direction while moving. |
+| B | X | Dash through an attack. Back out of a menu or decline a wager. |
+| Start | Enter | Inspect the current build. Start or B resumes play. |
 
-### Playtest on the Chromatic
+## Your first run
 
-Use `game/build/degen-dungeon-m2.gbc`. Flashing erases the installed game and may erase saves. Start with the D-pad and B released for the default encounter. Play normally. On **CLEAR** or **BUSTED**, record the **HIT** line. For example, `08/20 008S` means eight of the first twenty chips hit an enemy and the fight lasted eight whole seconds. The timer stops when the door opens or the player dies. If fewer than twenty chips launch, the smaller denominator shows the sample size.
+- Watch the Die shake, then sidestep. The Card Sharp raises its arm before throwing. Tables stop shots and dashes.
+- Clear both waves. Walk over the reward in the middle before walking up through the north door. Take an attack boon after room one and a dash boon after room three. The other rooms have a bar cart.
+- A bolt beside the Heat meter means a bet is live. Pay 10 on the way in and get 30 back for a clean room. A hit costs the wager and empties Heat. Each lit flame adds a 10% chance of double damage.
+- Pair Spades for stronger shots, Hearts for a fourth heart or Diamonds for a 40-chip winning bet. A Re-deal costs 10 when you confirm a replacement.
+- Shoot the Bandit's lever on the right. It's vulnerable throughout the fight and takes double damage when glowing. Cherries summon critters, sevens send coins down three lanes and bars mark where gold will fall. At half health or less, watch for a second attack before the glow.
+- Cashing out adds 50 chips. The title remembers the best winning total. A bust banks nothing. There are no permanent upgrades in 0.5.
 
-Report whether the Die's shake and Sharp's raised arm give enough warning to dodge, along with the HIT line for a cleared room. The target is 15–30 seconds. In the emulator, standing still and holding A cleared set B in eight seconds while losing three half-hearts. The scripted set A clear took nine seconds. Enemy health remains at the design default until the device check.
+## Build and play
 
-| Hold through room entry or restart | Encounter |
-| --- | --- |
-| None | Set B. Two critters and a Sharp, then two critters and a Die |
-| Up | Set A. Three critters, then two critters and a Sharp |
-| B | Single Die drill |
-| Down | Single Sharp drill |
-| Right | Two synchronized Sharps and three test cards |
+Open the project in GB Studio 4.3.2 or select it in the ModRetro Chromatic plugin. Build the cartridge with `rom_build`, output path `build/degen-dungeon-v05.gbc`, and `captureDebugArtifacts: true` for tests. Use `web_build` with `build/v05-web` for the browser version. Both paths are relative to `game/`. The engine changes live in [the combat plugin](game/plugins/combat/engine/). The title seeds the run from the time you press A.
 
-The drills end after one wave. The Pressure Table still supports manual shooting with A and automatic load testing after Start. This milestone covers one room. The five-room run, rewards, boss, audio and final tuning are still ahead.
-
-## Build and verification
-
-Select [game/project.gbsproj](game/project.gbsproj) with the ModRetro Chromatic plugin. Run `rom_build` with output path `build/degen-dungeon-m2.gbc` and `web_build` with `build/m2-web`. Paths are relative to the game project. Use PyBoy 2.7.0 and Pillow from the repository root.
-
-```sh
-python tools/check_room.py
-python tools/check_room.py --rom game/build/m2-web/rom/degen-dungeon.gbc
-python tools/capture_m2.py
-```
-
-Both builds compiled without errors and passed all five required tests with seed 17 and critical hits off.
-
-| Test | Observed result |
-| --- | --- |
-| Loaded Die | 24 shake frames, 48 pixels in 16 frames, then 30 frames stunned |
-| Card Sharp | 30 frames with arm raised, one card at 1.5 pixels per frame |
-| Two Sharps | Both wait at three live cards and fire when slots open |
-| Wave transition | 30 frames from killing hit to wave two, then 30 harmless blinking frames |
-| Death | BUSTED, zero health and no live sprites. A retries and the next excuse changes |
-
-Additional checks covered both routes to CLEAR, the six-kill payout, manual stress-room shooting and a return to combat. The native and web cartridges each measured projectile movement on all 600 sampled stress ticks. Device checks remain pending.
-
-| Build from 4ea2bdf | SHA-256 |
-| --- | --- |
-| Native | `7d8f0721825ced2d9521a82cd2cd7f5c82a64cad52addbd93bb14ff19e17a45f` |
-| Web cartridge | `b9970ac48129b8d9343af2884d22a6b85ab70cebbe6bbd1222dcc7990ca22736` |
-
-[Milestone 1 hardware feedback and combat tests](docs/milestone-1.md)
+Flashing overwrites the cartridge and can erase its saves. Use the native ROM linked above for the device check. An older preview may still be serving a previous milestone.
 
 ## Verification
+
+[Version 0.5 test record and remaining device checks](docs/verification-v05.md) · [Milestone 2 drills](docs/milestone-2.md) · [Milestone 1 hardware feedback](docs/milestone-1.md)
 
 ### Milestone 0 · The Ante Room
 

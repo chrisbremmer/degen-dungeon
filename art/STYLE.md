@@ -1,6 +1,8 @@
 # Degen Dungeon pixel sheet
 
-Run `python art/room.py` with Pillow for the 160×144 review image and 5× enlargement. Run `python art/export.py` to export the room and walking sheet into the GB Studio project. The combat figures and shots appear only in the review image.
+The [original reference](room.py) defines the 160×144 composition and the Regular's silhouette. The older room exporter targets the pipeline prototype. See [native screenshots](../docs/v05.png) for version 0.5.
+
+[Combat](combat.py) contains the moving enemies and their tells. [World](world.py) and [scene staging](world_scenes.py) define the six rooms, title, scorecard and arena. [Bandit](bandit.py) draws the lever, gold bars, shadows and reels. [Menu tiles](../tools/make_menus.py) reuse the Regular's walking grids for the ending. The two status inks are Charm red and Gilded gold, applied to the current sprite pose in the OAM buffer.
 
 | Subject | Shape | Palette in room.py |
 | --- | --- | --- |
