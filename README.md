@@ -21,7 +21,7 @@ Use the native `game/build/degen-dungeon-m1.gbc` for this test. **Flashing repla
 1. Play practice for five minutes. Try holding A while walking backwards, then dash through a critter. Report any trouble aiming, dodging or reading hits.
 2. Press Select. Move and dash while two Loaded Dice and two Card Sharps patrol and three cards and two chips cross the room. The lightning bolt replaces the chip icon. After the first second, look for roughly 059–060 updates per 60 display refreshes. Report persistent dips or visible slowdown. Press Select to return.
 
-The Pressure Table fires automatically and disables damage to keep the load steady. The full enemy attacks, waves, exits and run summary belong to Milestone 2. They await both checks. Music and sound effects come in the polish pass.
+**Press A in the Pressure Table to shoot.** Your first shot replaces the two automatic chips. You control both slots until you press Start or re-enter the room. The three cards keep flying. Press Start for the automatic five-projectile test. Damage stays off so all four enemies remain on screen. The full enemy attacks, waves, exits and run summary belong to Milestone 2. They await both checks. Music and sound effects come in the polish pass.
 
 ## Build and test
 
@@ -45,10 +45,12 @@ Both builds compiled without errors and passed all six combat tests. Two hits pr
 
 Both builds passed the 600-frame stress check and returned to practice. Over five emulated minutes on the native ROM, four enemies stayed active, all five projectiles were live on 17,213 of 17,918 frames (96.1%), and projectile positions changed on every display tick. This measures emulator behavior. Hardware performance still needs the check above.
 
-| Build from 8670e5b | SHA-256 |
+The original cartridge build (8670e5b) reserved both chip slots for automatic fire. The updated native and web builds passed a regression test covering the first A press at full load, firing while backing away, release, a vertical shot across the card lanes and Start restoring both automatic chips. Retest on the Chromatic after flashing the update.
+
+| Build from 3312c46 | SHA-256 |
 | --- | --- |
-| Native | `4cfc2a6e00289be91d7ce08179fa84609b570185ef85382556145a6b3cd665ca` |
-| Web cartridge | `592cff3d723ead9547e929296b8186ebddcb12f5e68508d0161d4bd4553f2b36` |
+| Native | `545fce95d3e728fdc09e4cca8c831b6ae136d717bf91d1b7a8e56f2a39441237` |
+| Web cartridge | `39354b6ebe37fbf7f01e4b82f39e84e213a69513bd982b835c6ba5a9687e3021` |
 
 ## Verification
 
