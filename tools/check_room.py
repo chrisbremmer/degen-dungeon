@@ -136,6 +136,7 @@ def waves(rom):
         blink = frames[spawn:spawn+30]
         expect(set(blink), {(), frames[spawn]}, "wave two blinks in place")
         expect(len(frames[spawn]), 6, "three wave two enemies")
+        expect(frames[spawn][0][:2], (24, 48), "flank spawn")
         assert frames[spawn+30] not in blink
     print("PASS wave two arrives 30 frames after the last hit and blinks for 30")
 

@@ -64,11 +64,17 @@ static void spawn_wave(void) {
         foes[6].wait = foes[7].wait = 60;
         return;
     }
-    spawn(1, 32, 40);
-    spawn(2, 128, 40);
-    // Tier 1 set B by default. Hold Up on entry for set A.
-    if (drill == J_UP) spawn(wave == 1 ? 3 : 6, 80, 32);
-    else spawn(wave == 1 ? 6 : 4, 80, 32);
+    // Teach the opening shot, then put the second wave's threat on
+    // the flank so that the same firing line cannot cover both waves.
+    if (wave == 1) {
+        spawn(1, 32, 40);
+        spawn(2, 128, 40);
+        spawn(drill == J_UP ? 3 : 6, 80, 32);
+    } else {
+        spawn(1, 80, 32);
+        spawn(2, 128, 40);
+        spawn(drill == J_UP ? 6 : 4, 32, 56);
+    }
 }
 
 void dd_init(void) BANKED {
