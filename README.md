@@ -21,6 +21,6 @@ The native ROM and the separately compiled web cartridge each showed **00001 →
 | Native | `137a4e7e95897da8e95adcb5967f0b66a4d0fa5743f9996e7febe4f9f1418ecb` |
 | Web cartridge | `6ef4c0006fedd874a6c519325ae1728cdfd2a2a8b1f97d809cddcf4e500accfc` |
 
-**Hardware check pending.** Follow the [installation and power-cycle guide](docs/milestone-0-device.md) and record the two readings on the Chromatic before Milestone 1. The cartridge has not been flashed or tested on hardware.
+**Cartridge written, hardware check pending.** The ModRetro tool reported a successful write of the web cartridge listed above on December 16, 2026. Follow the [power-cycle check](docs/milestone-0-device.md#check-persistence) and record the two readings on the Chromatic before Milestone 1.
 
 [Game design](DESIGN.md) · [Variable map](VARIABLES.md) · [Pixel art](art/STYLE.md)
