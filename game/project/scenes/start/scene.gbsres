@@ -79,7 +79,7 @@
         "engineFieldKey": "adv_dash_active",
         "value": {
           "type": "number",
-          "value": 0
+          "value": 1
         }
       }
     },

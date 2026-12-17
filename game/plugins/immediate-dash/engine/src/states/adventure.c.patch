@@ -1,0 +1,31 @@
+--- a/src/states/adventure.c
++++ b/src/states/adventure.c
+@@ -335,4 +335,16 @@
+ 
+ void adventure_update(void) BANKED {
++#ifdef FEAT_ADVENTURE_DASH
++    // Begin on the press frame, before ground motion or contact damage.
++    if ((adv_next_state == GROUND_STATE || adv_next_state == RUN_STATE) &&
++        adv_dash_cooldown_timer == 0 && dash_input_pressed()) {
++        if (joy & INPUT_DPAD) {
++            handle_dir_input();
++            actor_set_dir(&PLAYER, facing_dir, TRUE);
++        }
++        adv_next_state = DASH_STATE;
++    }
++#endif
++
+     // State transitions
+ 
+@@ -1047,11 +1059,4 @@
+ #endif
+ 
+-#ifdef FEAT_ADVENTURE_DASH
+-    if (adv_dash_cooldown_timer == 0 && dash_input_pressed()) {
+-        adv_next_state = DASH_STATE;
+-        return;
+-    }
+-#endif
+-
+ #ifdef FEAT_ADVENTURE_RUN
+     const UBYTE running = INPUT_ADVENTURE_RUN;

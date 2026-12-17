@@ -8,10 +8,13 @@
 #define CHIP_SLOT 0
 #define CHIP_LIMIT 2
 
+extern UBYTE adv_state;
+static UBYTE dash_invulnerable;
 static UBYTE aim_direction;
 static UBYTE fire_timer;
 
 void dd_init(void) BANKED {
+    dash_invulnerable = FALSE;
     aim_direction = DIR_DOWN;
     fire_timer = 0;
 }
@@ -31,6 +34,7 @@ static void flick(void) {
 }
 
 void dd_update(void) BANKED {
+    dash_invulnerable = (adv_state == 1); // DASH_STATE, including the eighth movement frame
     // The Adventure interaction override consumes A in frame_joy.
     // Read the raw held state so release starts a fresh tap immediately.
     if (!(joypads.joy0 & J_A)) return;

@@ -59,7 +59,7 @@
     },
     {
       "id": "FEAT_ADVENTURE_DASH",
-      "value": 0
+      "value": 1
     },
     {
       "id": "INPUT_ADVENTURE_DASH",
@@ -67,7 +67,7 @@
     },
     {
       "id": "adv_dash_active",
-      "value": 0
+      "value": 1
     },
     {
       "id": "adv_dash_mask",
