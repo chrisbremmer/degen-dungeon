@@ -16,7 +16,7 @@ extern UBYTE adv_state, adv_next_state;
 extern UBYTE pause_state_update;
 static UBYTE hurt_timer;
 static UBYTE hp, heat;
-static UBYTE spawn_timer;
+static UBYTE spawn_timer, practice_delay;
 static UBYTE enemy_hp, last_damage;
 UBYTE dd_hit_pause;
 #define CRITTER actors[1]
@@ -28,6 +28,7 @@ static UBYTE fire_timer;
 void dd_init(void) BANKED {
     dd_hit_pause = last_damage = 0;
     enemy_hp = 4;
+    practice_delay = 0;
     spawn_timer = 30;
     CRITTER.pos.y = PX_TO_SUBPX(100);
     hurt_timer = 0;
@@ -78,6 +79,14 @@ static void approach(actor_t *enemy) {
 static void update_critter(void) {
     if (!enemy_hp) {
         CRITTER.flags |= ACTOR_FLAG_HIDDEN;
+        if (--practice_delay) return;
+        // Reuse the one practice actor. Choose the far side horizontally
+        // so a fresh spawn cannot overlap the player or a doorway.
+        CRITTER.pos.x = PLAYER.pos.x < PX_TO_SUBPX(72) ? PX_TO_SUBPX(120) : PX_TO_SUBPX(24);
+        CRITTER.pos.y = (rand() & 1) ? PX_TO_SUBPX(32) : PX_TO_SUBPX(96);
+        actor_set_dir(&CRITTER, CRITTER.pos.y < PLAYER.pos.y ? DIR_DOWN : DIR_UP, FALSE);
+        enemy_hp = 4;
+        spawn_timer = 30;
         return;
     }
     if (spawn_timer) {
@@ -138,6 +147,7 @@ static void damage(actor_t *enemy, UBYTE amount, point16_t *direction) {
     actor_set_frames(enemy, 12, 13); // Hurt
     dd_hit_pause = 3;
     if (!enemy_hp) {
+        practice_delay = 60;
         if (heat < 5) ++heat;
         if (chips < 999) ++chips;
     }

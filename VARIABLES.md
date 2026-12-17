@@ -27,3 +27,7 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `DD_START_HEAT` | 0 | Initial Heat, 0–5. |
 | `DD_SHOW_DAMAGE` | 0 | Set to 1 to replace chips with the most recent damage. |
 | `DD_FORCE_REEL` | 0 | Reserved for Milestone 5. Zero means random, then 1–3 for cherries, sevens or bars. There is no boss in this ROM. |
+
+## Practice
+
+`practice_delay` keeps the one defeated critter off-screen for 60 frames before its next spawn blink. Repeats are for the five-minute hardware check. They do not advance waves or rooms.
