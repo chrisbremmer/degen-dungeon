@@ -14,7 +14,9 @@ Face the Chip Critter and hit it twice. Hold fire as you back away, or dash thro
 | Start | Enter | Restart the room. At zero hearts, press this to retry. |
 | Select | Shift | Switch between practice and the Pressure Table. |
 
-## Chromatic checks pending
+## Milestone 1 hardware check
+
+Chris tried the updated stress-room build on the Chromatic, reported that it felt good and approved moving on to Milestone 2. No numeric device reading was reported. The measurements below come from the emulator.
 
 Use the native `game/build/degen-dungeon-m1.gbc` for this test. **Flashing replaces the cartridge game and may erase saves.** The boot counter belongs to Milestone 0. Look for hearts, Heat and a chip count starting at 010 in this build.
 
