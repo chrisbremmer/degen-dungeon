@@ -8,3 +8,5 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `fire_timer` | Frames to the next held shot. A fresh press fires immediately and resets the 16-frame interval. |
 | `shots_alive()` | Counts group 3 in the native pool when firing. At most two live chips. |
 | `dash_invulnerable` | True on each of the eight active Adventure dash frames. The engine owns the 40-frame recovery. |
+| `hp`, `heat`, `chips` | Player half-hearts (6), Heat pips (0), and starting chips (10). |
+| `dd_prev_hp`, `dd_prev_heat`, `dd_prev_chips`, `dd_prev_stress` | Last displayed values, invalidated when the HUD is initialized. |

@@ -3,17 +3,24 @@
 #include "combat.h"
 #include "actor.h"
 #include "input.h"
+#include "dd_hud.h"
 
 // One hardware pool. Slot 0 is Chip Flick, slot 1 is reserved for enemy cards.
 #define CHIP_SLOT 0
 #define CHIP_LIMIT 2
 
 extern UBYTE adv_state;
+static UBYTE hp, heat;
+static UWORD chips;
 static UBYTE dash_invulnerable;
 static UBYTE aim_direction;
 static UBYTE fire_timer;
 
 void dd_init(void) BANKED {
+    hp = 6;
+    heat = 0;
+    chips = 10;
+    dd_hud_init();
     dash_invulnerable = FALSE;
     aim_direction = DIR_DOWN;
     fire_timer = 0;
@@ -35,6 +42,7 @@ static void flick(void) {
 
 void dd_update(void) BANKED {
     dash_invulnerable = (adv_state == 1); // DASH_STATE, including the eighth movement frame
+    dd_hud(hp, heat, chips, FALSE);
     // The Adventure interaction override consumes A in frame_joy.
     // Read the raw held state so release starts a fresh tap immediately.
     if (!(joypads.joy0 & J_A)) return;

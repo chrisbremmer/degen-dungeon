@@ -135,14 +135,6 @@
         "y": 16,
         "color": "black"
       }
-    },
-    {
-      "id": "29d69854-bb2f-43e5-964a-f270597cec53",
-      "command": "EVENT_GBVM_SCRIPT",
-      "args": {
-        "script": "; Draw the 16-pixel HUD strip in the window.\nVM_OVERLAY_SET_SUBMAP 0, 0, 20, 2, 0, 16",
-        "references": []
-      }
     }
   ],
   "playerHit1Script": [],

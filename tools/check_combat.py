@@ -68,11 +68,13 @@ def rapid_taps(rom):
             if tick == 13:
                 # Confirm two actual gold chips in the framebuffer, which
                 # trails OAM by one frame. Avoid UI pixels and wall trim.
-                strip = game.screen.image.crop((x + 8, y - 4, 144, y + 4))
-                gold = sum(count for count, rgb in strip.getcolors()
-                           if rgb[0] >= 220 and 120 < rgb[1] < 200 and rgb[2] < 96)
-                if gold < 16:
-                    raise AssertionError("chips present in OAM but not visible")
+                for cx, cy in expected:
+                    left = cx - 3 - 4
+                    chip = game.screen.image.crop((left, cy - 4, left + 8, cy + 4))
+                    gold = sum(count for count, rgb in chip.getcolors()
+                               if rgb[0] >= 220 and 120 < rgb[1] < 200 and rgb[2] < 96)
+                    if gold < 16:
+                        raise AssertionError(f"chip at {left} present in OAM but not visible")
     print("PASS A on frames 1, 4, 7: two visible chips, 3 px/frame, stopped at wall")
 
 
