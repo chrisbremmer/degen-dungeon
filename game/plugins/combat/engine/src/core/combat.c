@@ -21,7 +21,7 @@ static UBYTE hurt_timer;
 static UBYTE hp, heat;
 static UBYTE spawn_timer, last_damage, enemies_alive;
 static UBYTE drill, wave, wave_delay, kills;
-static UBYTE finished;
+static UBYTE finished, gate_open;
 UBYTE dd_hit_pause;
 
 // Actor order is the same in each layout. Indices 1..3 are critters,
@@ -83,7 +83,7 @@ static void spawn_wave(void) {
 void dd_init(void) BANKED {
     stress_init();
     dd_hit_pause = last_damage = 0;
-    wave = wave_delay = kills = drill = finished = 0;
+    wave = wave_delay = kills = drill = finished = gate_open = 0;
     hurt_timer = enemies_alive = spawn_timer = 0;
     // Keep the pool out of the first scene repaint until the scripts finish.
     if (actors_len == POOL_SIZE + 1) {
@@ -240,6 +240,20 @@ void dd_update(void) BANKED {
     dash_invulnerable = (adv_state == 1); // DASH_STATE, including the eighth movement frame
     update_pool();
     dd_hud(hp, heat, DD_SHOW_DAMAGE ? last_damage : chips, FALSE);
+    // Check only after the projectile pass that landed the final hit.
+    // A simultaneous lethal card must settle as a bust before a clear.
+    if (hp && !enemies_alive && !wave_delay) {
+        if (!gate_open) {
+            gate_open = TRUE;
+            projectiles_init();
+            dd_clear_exit();
+        }
+        // The door replaces the centre of the top wall. Trigger when
+        // the leading edge of the 14px body reaches its threshold.
+        if (PLAYER.pos.y <= PX_TO_SUBPX(24) && PLAYER.pos.x >= PX_TO_SUBPX(64)
+            && PLAYER.pos.x <= PX_TO_SUBPX(80) && INPUT_UP) finish_room();
+        return;
+    }
     if (hp) update_fire();
 }
 

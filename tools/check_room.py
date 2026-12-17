@@ -167,6 +167,25 @@ def bust(rom):
         assert quip != list(g.memory[0x9943:0x9951])
     print("PASS zero health shows BUSTED, A restarts, next excuse rotates")
 
+def clear(rom):
+    with boot(rom) as g:
+        g.tick(115, True)
+        assert list(g.memory[0x9808:0x980c]) != list(range(72, 76))
+        g.button_press("a")
+        g.tick(540, True)
+        expect(list(g.memory[0x9808:0x980c]), list(range(72, 76)), "north gate opens")
+        for palette in (1, 2, 3):
+            expect(objects(g, palette), [], "empty room")
+        g.button_release("a")
+        g.button_press("up")
+        g.tick(126, True)
+        scorecard(g, "CLEAR")
+        expect(g.memory[0x98c9], 1, "one room clear")
+        expect(g.memory[0x98d0], 2, "second wave")
+        expect(g.memory[0x98e7], 6, "six kills")
+        expect(list(g.memory[0x98ee:0x98f1]), [0, 1, 6], "six chips credited")
+    print("PASS gate unlock, projectile cleanup and exit to CLEAR with 16 chips")
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, default=ROM)
@@ -177,3 +196,4 @@ if __name__ == "__main__":
     cards(data)
     waves(data)
     bust(data)
+    clear(data)

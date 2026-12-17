@@ -21,6 +21,7 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `dd_hit_pause` | Three frozen frames following a hit. |
 | `hurt_timer` | 60 frames after an accepted player hit. Nonzero shields further hits and controls flicker. |
 | `finished` | Freezes the room while the scorecard is visible. A and Start restart the scene. |
+| `gate_open` | Set once on clear after the final damage check. Clears projectiles and lets the player leave through the north door. Reset on scene entry. |
 | `dd_excuse` | Next excuse, 0–7. Advances on a bust and resets at power-on. |
 
 ## Development flags
