@@ -17,6 +17,23 @@
   "autoFadeSpeed": 1,
   "script": [
     {
+      "id": "b1eee702-3841-5191-9b27-edbdc85a0a5e",
+      "command": "EVENT_LOAD_PROJECTILE_SLOT",
+      "args": {
+        "slot": 1,
+        "spriteSheetId": "16fe9617-bd5b-5d7e-9119-d69bf9b46044",
+        "spriteStateId": "",
+        "speed": 1.5,
+        "animSpeed": 255,
+        "loopAnim": true,
+        "lifeTime": 2,
+        "initialOffset": 5,
+        "destroyOnHit": true,
+        "collisionGroup": "2",
+        "collisionMask": []
+      }
+    },
+    {
       "id": "782b47ef-a73f-46de-ae4d-453f64e60e76",
       "command": "EVENT_LOAD_PROJECTILE_SLOT",
       "args": {
@@ -81,9 +98,9 @@
               },
               "y": {
                 "type": "number",
-                "value": 8
+                "value": 12
               },
-              "direction": "down",
+              "direction": "up",
               "fadeSpeed": "1"
             }
           }

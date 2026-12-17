@@ -1,4 +1,4 @@
-# Milestone 1 variables
+# Milestone 2 variables
 
 Combat state lives in the project engine plugin, in `combat.c`. The boot counter was a Milestone 0 cartridge test. This build leaves the old save alone.
 
@@ -10,8 +10,10 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `dash_invulnerable` | True on each of the eight active Adventure dash frames. The engine owns the 40-frame recovery. |
 | `hp`, `heat`, `chips` | Player half-hearts (6), Heat pips (0), and starting chips (10). |
 | `dd_prev_hp`, `dd_prev_heat`, `dd_prev_chips`, `dd_prev_stress` | Last displayed values, invalidated when the HUD is initialized. |
-| `spawn_timer` | Counts down 30 harmless blinking frames before the practice critter chases. |
-| `enemy_hp` | Practice critter health, 4 to 0. Zero stops further hits and pursuit. |
+| `spawn_timer` | 31 requests initial setup, 30 to 1 are harmless blink frames, 0 enables combat. |
+| `foes[1..7]` | Actor indices 1–3 are critters, 4–5 dice and 6–7 sharps. Each stores `hp` (zero when inactive), `phase`, phase `timer`, locked `angle` and elapsed attack `wait` (initially 0–60). |
+| `enemies_alive` | Number of live pool entries, incremented on spawn and decremented once per kill. |
+| `HEALTH_SCALE` | Enemy health multiplier, currently 1 pending room timing on hardware. |
 | `last_damage` | Most recent accepted enemy hit, reset on room entry. |
 | `dd_hit_pause` | Three frozen frames following a hit. |
 | `hurt_timer` | 60 frames after an accepted player hit. Nonzero shields further hits and controls flicker. Zero HP freezes practice until Start restarts. |
@@ -27,10 +29,6 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `DD_START_HEAT` | 0 | Initial Heat, 0–5. |
 | `DD_SHOW_DAMAGE` | 0 | Set to 1 to replace chips with the most recent damage. |
 | `DD_FORCE_REEL` | 0 | Reserved for Milestone 5. Zero means random, then 1–3 for cherries, sevens or bars. There is no boss in this ROM. |
-
-## Practice
-
-`practice_delay` keeps the one defeated critter off-screen for 60 frames before its next spawn blink. Repeats are for the five-minute hardware check. They do not advance waves or rooms.
 
 ## Pressure Table
 

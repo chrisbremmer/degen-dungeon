@@ -193,9 +193,9 @@
               },
               "y": {
                 "type": "number",
-                "value": 8
+                "value": 12
               },
-              "direction": "down",
+              "direction": "up",
               "fadeSpeed": "1"
             }
           }
