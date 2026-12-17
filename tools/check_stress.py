@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pyboy import PyBoy
 
-from check_combat import ROM, expect, objects, player
+from check_combat import ROM, expect, objects, player, shots
 
 
 CGB_REFRESH_HZ = 4194304 / 70224
@@ -74,6 +74,49 @@ def measure(game, ticks):
         raise AssertionError("five simultaneous shots on fewer than 85% of frames")
 
 
+def manual_fire(game):
+    # Start puts us back at centre with both automatic lanes in use.
+    game.button("start")
+    game.tick(110, True)
+    game.button("right")
+    game.tick(6, True)
+    x, y = player(game)
+    expect(len(shots(game)), 2, "automatic chips before takeover")
+    game.button_press("a")
+    expected = []
+    for tick in range(1, 39):
+        if tick == 2:
+            game.button_press("left")
+        game.tick()
+        px, py = player(game)
+        expected = [(sx + 3, sy) for sx, sy in expected if sx + 7 <= 144]
+        if tick in (2, 18, 34):
+            expected.append((px + 8, py))
+        if tick >= 2:  # OAM still shows the previous frame on the press.
+            expect(shots(game), sorted(expected), f"stress strafe frame {tick}")
+        if len(objects(game, 3)) > 3:
+            raise AssertionError("too many cards during manual fire")
+    if px >= x - 20 or py != y:
+        raise AssertionError("failed to back away while firing")
+    game.button_release("left")
+    game.button_release("a")
+    game.tick(60, True)
+    expect(shots(game), [], "automatic chips stayed off after release")
+    game.button("up")
+    game.tick(6, True)
+    x, y = player(game)
+    game.button("a")
+    game.tick(2, True)
+    expect(shots(game), [(x, y - 8)], "tap aimed up")
+    game.tick(10, True)
+    expect(shots(game), [(x, y - 38)], "vertical shot across card lanes")
+    expect(len(objects(game, 3)), 3, "all three cards still firing")
+    game.button("start")
+    game.tick(100, True)
+    expect(len(shots(game)), 2, "Start restores both automatic lanes")
+    print("PASS stress takeover, held aim, release, vertical tap and Start reset")
+
+
 def stress(rom, ticks=600):
     game = PyBoy(BytesIO(rom), window="null", sound_emulated=False)
     try:
@@ -85,6 +128,7 @@ def stress(rom, ticks=600):
         game.tick(100, True)
         expect(stress_indicator(game), True, "stress HUD")
         measure(game, ticks)
+        manual_fire(game)
         # Release movement completely. A single Select press must return us
         # to the practice room with the one critter and no automatic shots.
         game.tick(4, True)

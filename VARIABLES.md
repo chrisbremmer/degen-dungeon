@@ -38,4 +38,5 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | --- | --- |
 | `dd_stress` | Cleared by scene initialization. Set by the Pressure Table startup script only. |
 | `stress_phase` | Eight-bit patrol phase for the four moving actors. |
+| `manual_chips` | First A press releases the two automatic chips and gives the player both slots. Start or re-entering the room restores automatic fire. |
 | `sample_start`, `updates`, `cadence` | Low byte of the starting display tick, simulation update count, and previous window's reading. In this room the lightning bolt marks the update counter. |

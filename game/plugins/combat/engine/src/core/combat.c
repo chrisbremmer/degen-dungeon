@@ -115,9 +115,21 @@ static void player_hit(UBYTE amount) {
     }
 }
 
+static void update_fire(void) {
+    // The Adventure interaction override consumes A in frame_joy.
+    // Read the raw held state so release starts a fresh tap immediately.
+    if (!(joypads.joy0 & J_A)) return;
+    if (INPUT_A_PRESSED || !fire_timer) {
+        aim_direction = PLAYER.dir;
+    } else if (--fire_timer) return;
+    flick();
+    fire_timer = 16;
+}
+
 void dd_update(void) BANKED {
     if (dd_stress) {
         stress_update();
+        update_fire();
         return;
     }
     if (!hp) return;
@@ -130,15 +142,7 @@ void dd_update(void) BANKED {
     }
     update_critter();
     dd_hud(hp, heat, DD_SHOW_DAMAGE ? last_damage : chips, FALSE);
-    if (!hp) return;
-    // The Adventure interaction override consumes A in frame_joy.
-    // Read the raw held state so release starts a fresh tap immediately.
-    if (!(joypads.joy0 & J_A)) return;
-    if (INPUT_A_PRESSED || !fire_timer) {
-        aim_direction = PLAYER.dir;
-    } else if (--fire_timer) return;
-    flick();
-    fire_timer = 16;
+    if (hp) update_fire();
 }
 
 // Appendix A. Enemy damage, feedback and kill credit have one entry point.
