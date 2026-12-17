@@ -17,30 +17,20 @@
   "autoFadeSpeed": 1,
   "script": [
     {
-      "id": "cfbc93c1-8aad-4f8c-90f9-459f104b0e54",
-      "command": "EVENT_PEEK_DATA",
+      "id": "782b47ef-a73f-46de-ae4d-453f64e60e76",
+      "command": "EVENT_LOAD_PROJECTILE_SLOT",
       "args": {
-        "saveSlot": 0,
-        "variableSource": "0",
-        "variableDest": "0"
-      }
-    },
-    {
-      "id": "cec1fea0-8952-48e0-9019-77c0d5ced2ea",
-      "command": "EVENT_INC_VALUE",
-      "args": {
-        "variable": "0"
-      }
-    },
-    {
-      "id": "3f31f373-4aee-4fd7-b333-aba729305585",
-      "command": "EVENT_SAVE_DATA",
-      "args": {
-        "saveSlot": 0
-      },
-      "children": {
-        "true": [],
-        "load": []
+        "slot": 0,
+        "spriteSheetId": "f17a753a-5ff5-54bc-aca5-71b883a74d74",
+        "spriteStateId": "",
+        "speed": 3,
+        "animSpeed": 255,
+        "loopAnim": true,
+        "lifeTime": 0.6666666666666666,
+        "initialOffset": 5,
+        "destroyOnHit": true,
+        "collisionGroup": "3",
+        "collisionMask": []
       }
     },
     {
@@ -152,26 +142,6 @@
       "args": {
         "script": "; Draw the 16-pixel HUD strip in the window.\nVM_OVERLAY_SET_SUBMAP 0, 0, 20, 2, 0, 16",
         "references": []
-      }
-    },
-    {
-      "id": "abeb292c-97d7-46c0-a5af-049a18af2f4c",
-      "command": "EVENT_TEXT_DRAW",
-      "args": {
-        "location": "overlay",
-        "x": 8,
-        "y": 0,
-        "text": "!F:de4dba2f-61aa-4cab-aebc-60924a6bbded!BOOTS %D5$00$"
-      }
-    },
-    {
-      "id": "df93710a-d5b5-4184-b4ce-fd870608b50a",
-      "command": "EVENT_TEXT_DRAW",
-      "args": {
-        "location": "overlay",
-        "x": 8,
-        "y": 1,
-        "text": "!F:4c09e935-34e1-4545-9899-7832174941c7!BOOTS %D5$00$"
       }
     }
   ],

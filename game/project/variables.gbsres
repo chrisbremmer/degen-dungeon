@@ -1,11 +1,5 @@
 {
   "_resourceType": "variables",
-  "variables": [
-    {
-      "id": "0",
-      "name": "Boot Count",
-      "symbol": "var_boot_count"
-    }
-  ],
+  "variables": [],
   "constants": []
 }

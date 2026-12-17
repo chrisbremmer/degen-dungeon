@@ -1,0 +1,21 @@
+--- a/src/core/projectiles.c
++++ b/src/core/projectiles.c
+@@ -1,6 +1,7 @@
+ #pragma bank 255
+ 
+ #include "projectiles.h"
++#include "combat.h"
+ 
+ #include <gbdk/metasprites.h>
+ 
+@@ -113,6 +114,10 @@
+             continue;
+         }
+         projectile->pos.y = pos;
++        if (dd_impact(projectile)) {
++            remove_projectile();
++            continue;
++        }
+ 
+ #if PROJECTILES_COLLISION_SPREAD != EVERY_FRAME
+         if ((tmp_iterator++ & PROJECTILES_COLLISION_SPREAD) == 0) {

@@ -1,0 +1,116 @@
+{
+  "_resourceType": "sprite",
+  "id": "f17a753a-5ff5-54bc-aca5-71b883a74d74",
+  "name": "Chip Flick",
+  "symbol": "sprite_chip",
+  "states": [
+    {
+      "id": "a1da0287-341e-52ba-bedb-9974c1692002",
+      "name": "",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "2fc7383c-3f32-552d-9965-80cf9f67d1b2",
+          "frames": [
+            {
+              "id": "afd0503c-1270-5846-9d76-d2059a00114f",
+              "tiles": [
+                {
+                  "id": "8070e6a5-085b-512a-86f0-8962d127ddab",
+                  "x": 4,
+                  "y": 0,
+                  "sliceX": 4,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 1,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "945ca5b4-a8f4-50e5-b264-1d75c6ca931e",
+          "frames": [
+            {
+              "id": "6825aa62-3341-5315-acff-98a4532c6fbf",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "176cefcc-cf31-5d93-86de-bf7ce63e2b1b",
+          "frames": [
+            {
+              "id": "ecd12ebb-8002-5633-8503-12e69683a5dc",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "a4e2a85e-d9f8-57d2-be67-5e7f60ecb3ff",
+          "frames": [
+            {
+              "id": "d5920956-4138-5fa8-80a5-6d0fe2677444",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "29d8c373-f630-5d80-aae1-b554024c62ac",
+          "frames": [
+            {
+              "id": "f1d97bc2-ca4a-5e28-8898-c30a881d1a67",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "8884d405-7dc3-5f54-9395-5992f317a66e",
+          "frames": [
+            {
+              "id": "b268c622-a843-509b-a3e4-420ea00c9909",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "5070017e-d090-55f0-b4f2-4d5167de9ff9",
+          "frames": [
+            {
+              "id": "03e7c02f-4f70-5a6f-a07d-cc8aca8695c2",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "e33de0e1-d493-5fa5-9b23-cf403bebb8cc",
+          "frames": [
+            {
+              "id": "89c00a5d-b8ef-5b2a-b791-fa87ceaaf051",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "numTiles": 1,
+  "canvasOriginX": 0,
+  "canvasOriginY": 0,
+  "canvasWidth": 16,
+  "canvasHeight": 16,
+  "boundsX": 4,
+  "boundsY": -4,
+  "boundsWidth": 8,
+  "boundsHeight": 8,
+  "animSpeed": 7,
+  "filename": "chip.png",
+  "width": 16,
+  "height": 16,
+  "checksum": "3872a5b3485777862dc95128f71144b6e254b086"
+}

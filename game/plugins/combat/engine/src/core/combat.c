@@ -1,0 +1,54 @@
+#pragma bank 255
+
+#include "combat.h"
+#include "actor.h"
+#include "input.h"
+
+// One hardware pool. Slot 0 is Chip Flick, slot 1 is reserved for enemy cards.
+#define CHIP_SLOT 0
+#define CHIP_LIMIT 2
+
+static UBYTE aim_direction;
+
+void dd_init(void) BANKED {
+    aim_direction = DIR_DOWN;
+}
+
+static UBYTE shots_alive(void) {
+    UBYTE count = 0;
+    for (projectile_t *p = projectiles_active_head; p; p = p->next) {
+        if (p->def.collision_group == COLLISION_GROUP_3) count++;
+    }
+    return count;
+}
+
+static void flick(void) {
+    if (shots_alive() == CHIP_LIMIT) return;
+    // GB Studio's direction enum starts at down, its angles start at up.
+    projectile_launch(CHIP_SLOT, &PLAYER.pos, (UBYTE)((DIR_UP - aim_direction) * 64));
+}
+
+void dd_update(void) BANKED {
+    if (INPUT_A_PRESSED) {
+        aim_direction = PLAYER.dir;
+        flick();
+    }
+}
+
+// Each 8px projectile is centered in its 16px frame. Check the leading
+// corners each frame, including the launch frame next to a wall.
+UBYTE dd_impact(projectile_t *shot) BANKED {
+    UBYTE left = SUBPX_TO_TILE(shot->pos.x + PX_TO_SUBPX(4));
+    UBYTE right = SUBPX_TO_TILE(shot->pos.x + PX_TO_SUBPX(12) - 1);
+    UBYTE top = SUBPX_TO_TILE(shot->pos.y - PX_TO_SUBPX(4));
+    UBYTE bottom = SUBPX_TO_TILE(shot->pos.y + PX_TO_SUBPX(4) - 1);
+    if (shot->delta_pos.x) {
+        UBYTE x = shot->delta_pos.x > 0 ? right : left;
+        if (tile_col_test_range_y(COLLISION_ALL, x, top, bottom)) return TRUE;
+    }
+    if (shot->delta_pos.y) {
+        UBYTE y = shot->delta_pos.y > 0 ? bottom : top;
+        if (tile_col_test_range_x(COLLISION_ALL, y, left, right)) return TRUE;
+    }
+    return FALSE;
+}

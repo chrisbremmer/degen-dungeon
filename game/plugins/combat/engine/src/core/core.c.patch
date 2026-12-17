@@ -1,0 +1,26 @@
+--- a/src/core/core.c
++++ b/src/core/core.c
+@@ -11,6 +11,7 @@
+ #include "game_time.h"
+ #include "actor.h"
+ #include "projectiles.h"
++#include "combat.h"
+ #include "camera.h"
+ #include "linked_list.h"
+ #include "ui.h"
+@@ -74,6 +75,7 @@
+                 if (!VM_ISLOCKED()) {
+                     if (joy != 0) events_update();                      // update joypad events (must be the first)
+                     if (!pause_state_update) state_update();                                     // update current scene, depending on its type
++                    dd_update();
+                     if ((game_time & 0x0F) == 0x00) timers_update();    // update timers
+                     music_events_update();                              // update music events
+                 }
+@@ -172,6 +174,7 @@
+ 
+                 player_init();
+                 state_init();
++                dd_init();
+                 toggle_shadow_OAM();
+                 camera_update();
+                 scroll_repaint();
