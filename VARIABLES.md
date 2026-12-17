@@ -15,3 +15,15 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `last_damage` | Most recent accepted enemy hit, reset on room entry. |
 | `dd_hit_pause` | Three frozen frames following a hit. |
 | `hurt_timer` | 60 frames after an accepted player hit. Nonzero shields further hits and controls flicker. Zero HP freezes practice until Start restarts. |
+
+## Development flags
+
+[dd_debug.h](game/plugins/combat/engine/include/dd_debug.h) contains build settings. Recompile after editing.
+
+| Flag | Default | Effect |
+| --- | --- | --- |
+| `DD_FIXED_SEED` | 17 | Seed at scene entry. Zero samples the divider. |
+| `DD_CRITS_ON` | 0 | Enable the Heat roll on impact with 1. |
+| `DD_START_HEAT` | 0 | Initial Heat, 0–5. |
+| `DD_SHOW_DAMAGE` | 0 | Set to 1 to replace chips with the most recent damage. |
+| `DD_FORCE_REEL` | 0 | Reserved for Milestone 5. Zero means random, then 1–3 for cherries, sevens or bars. There is no boss in this ROM. |

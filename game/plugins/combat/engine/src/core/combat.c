@@ -5,6 +5,8 @@
 #include "macro.h"
 #include "input.h"
 #include "dd_hud.h"
+#include "dd_debug.h"
+#include <rand.h>
 
 // One hardware pool. Slot 0 is Chip Flick, slot 1 is reserved for enemy cards.
 #define CHIP_SLOT 0
@@ -30,7 +32,8 @@ void dd_init(void) BANKED {
     CRITTER.pos.y = PX_TO_SUBPX(100);
     hurt_timer = 0;
     hp = 6;
-    heat = 0;
+    initrand(DD_FIXED_SEED ? DD_FIXED_SEED : DIV_REG);
+    heat = DD_START_HEAT;
     chips = 10;
     dd_hud_init();
     dash_invulnerable = FALSE;
@@ -110,7 +113,7 @@ void dd_update(void) BANKED {
         player_hit(1);
     }
     update_critter();
-    dd_hud(hp, heat, chips, FALSE);
+    dd_hud(hp, heat, DD_SHOW_DAMAGE ? last_damage : chips, FALSE);
     if (!hp) return;
     // The Adventure interaction override consumes A in frame_joy.
     // Read the raw held state so release starts a fresh tap immediately.
@@ -156,7 +159,14 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         if (tile_col_test_range_x(COLLISION_ALL, y, left, right)) return TRUE;
     }
     if (hp && !spawn_timer && enemy_hp && bb_intersects(&shot->def.bounds, &shot->pos, &CRITTER.bounds, &CRITTER.pos)) {
-        damage(&CRITTER, 2, &shot->delta_pos);
+        UBYTE amount = 2;
+#if DD_CRITS_ON
+        // Reject the incomplete bucket so each percentage is equally likely.
+        UBYTE roll;
+        do { roll = rand(); } while (roll >= 200);
+        if (roll % 100 < heat * 10) amount *= 2;
+#endif
+        damage(&CRITTER, amount, &shot->delta_pos);
         return TRUE;
     }
     return FALSE;
