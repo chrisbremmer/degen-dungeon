@@ -439,7 +439,7 @@ Every mechanic in version 0.5 was checked against the GB Studio 4.3.2 documentat
 
 - The Codex Cartridge is 4 MB and accepts .gb and .gbc ROMs.
 - Flashing erases the current game. Iterate in the emulator or by streaming; flash only at milestones.
-- Whether the cartridge keeps save data is unverified. Version 0.5 does not depend on it: the best cash-out is saved if saving works, and otherwise lasts until power-off.
+- In milestone 0, the tested Codex Cartridge retained the boot counter across one reboot (00001 → 00002). Version 0.5 still works without persistent saves. If saving fails, the best cash-out lasts until power-off.
 
 ### Project hygiene
 
@@ -722,7 +722,7 @@ These cannot be answered on paper. Each names the milestone that settles it.
 - [ ] Do palette-swapped animation states work for statuses without exceeding the sprite tile budget? Settled in milestone 4; the fallback is a flicker.
 - [ ] Does hold-to-fire with latched aim feel right when the sprite turns but the shots do not? Settled in milestone 1; the fallback is a small engine patch.
 - [ ] Is the generated art readable at 16 x 16? Settled by the mock-up gate in milestone 1.
-- [ ] Does the Codex Cartridge keep save data after a power cycle? Recorded in milestone 0; it matters only for the best cash-out and for version 1.0.
+- [x] Does the Codex Cartridge keep save data after a power cycle? Yes on the tested cartridge. The [milestone 0 hardware check](README.md#verification) confirmed the boot counter advanced from 1 to 2.
 - [ ] Boss health of 400 and the room health totals are estimates that depend on how many shots really land. Measured in milestone 2, tuned in milestones 3 and 5.
 
 ## Sources
