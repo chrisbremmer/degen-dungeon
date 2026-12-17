@@ -9,10 +9,9 @@ ASSETS = Path(__file__).resolve().parents[1] / 'game' / 'assets'
 SHADES = ['#e0f8cf', '#86c06c', '#306850', '#071821']
 
 
-def export_room(hearts=False):
+def export_room():
     scene = room()
-    if hearts:
-        hud(scene)
+    hud(scene)
     palettes = [[ImageColor.getrgb(c) for c in family]
                 for family in (WALL, VELVET, RUG, UI)]
     indexed = Image.new('RGB', scene.size)
