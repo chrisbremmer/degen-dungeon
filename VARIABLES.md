@@ -5,4 +5,5 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | State | Lifetime and purpose |
 | --- | --- |
 | `aim_direction` | Cardinal direction when A is pressed. Scene entry resets it to down. |
+| `fire_timer` | Frames to the next held shot. A fresh press fires immediately and resets the 16-frame interval. |
 | `shots_alive()` | Counts group 3 in the native pool when firing. At most two live chips. |

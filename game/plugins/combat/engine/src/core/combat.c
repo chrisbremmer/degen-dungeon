@@ -9,9 +9,11 @@
 #define CHIP_LIMIT 2
 
 static UBYTE aim_direction;
+static UBYTE fire_timer;
 
 void dd_init(void) BANKED {
     aim_direction = DIR_DOWN;
+    fire_timer = 0;
 }
 
 static UBYTE shots_alive(void) {
@@ -23,16 +25,20 @@ static UBYTE shots_alive(void) {
 }
 
 static void flick(void) {
-    if (shots_alive() == CHIP_LIMIT) return;
+    if (shots_alive() >= CHIP_LIMIT) return;
     // GB Studio's direction enum starts at down, its angles start at up.
     projectile_launch(CHIP_SLOT, &PLAYER.pos, (UBYTE)((DIR_UP - aim_direction) * 64));
 }
 
 void dd_update(void) BANKED {
-    if (INPUT_A_PRESSED) {
+    // The Adventure interaction override consumes A in frame_joy.
+    // Read the raw held state so release starts a fresh tap immediately.
+    if (!(joypads.joy0 & J_A)) return;
+    if (INPUT_A_PRESSED || !fire_timer) {
         aim_direction = PLAYER.dir;
-        flick();
-    }
+    } else if (--fire_timer) return;
+    flick();
+    fire_timer = 16;
 }
 
 // Each 8px projectile is centered in its 16px frame. Check the leading
