@@ -77,6 +77,18 @@ static void dd_hud(UBYTE hp, UBYTE heat, UWORD chips, UBYTE stress) {
         dd_hud_cell(17, DD_HUD_0 + (tens << 1));
         dd_hud_cell(18, DD_HUD_0 + ((UBYTE)chips << 1));
     }
+    if (!hp) {
+        // Once practice stops, replace the Heat meter with the retry control.
+        VBK_REG = VBK_ATTRIBUTES;
+        fill_win_rect(7, 0, 7, 2, DD_HUD_LIT);
+        VBK_REG = VBK_TILES;
+        dd_hud_cell(7, DD_HUD_RETRY);
+        dd_hud_cell(8, DD_HUD_S);
+        dd_hud_cell(9, DD_HUD_T);
+        dd_hud_cell(10, DD_HUD_A);
+        dd_hud_cell(11, DD_HUD_R);
+        dd_hud_cell(12, DD_HUD_T);
+    }
 }
 
 #endif

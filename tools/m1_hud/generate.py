@@ -52,6 +52,12 @@ def cells():
     for n in range(10):
         yield str(n), [".." + format(row, "05b").translate(str.maketrans("01", ".0"))
                        for row in GLYPHS[str(n)]]
+    letters = {**GLYPHS, 'A': [14,17,17,31,17,17,17], 'R': [30,17,17,30,20,18,17]}
+    for key in "STAR":
+        yield key, [".." + format(bits, "05b").translate(str.maketrans("01", ".0"))
+                    for bits in letters[key]]
+    yield "retry", ["..1.....", ".111111.", "111....1", ".1.....1",
+                    ".......1", "1......1", ".111111."]
 
 
 def encode(rows):
