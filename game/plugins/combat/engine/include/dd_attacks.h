@@ -31,10 +31,7 @@ static UBYTE roll_step(actor_t *a, UBYTE angle) {
     if (angle & 127u) x += angle < ANGLE_DOWN ? step : -step;
     if ((angle & 127u) != ANGLE_RIGHT)
         y += angle > ANGLE_RIGHT && angle < ANGLE_LEFT ? step : -step;
-    a->pos.x = x;
-    a->pos.y = y;
-    clamp_enemy(a);
-    return x != a->pos.x || y != a->pos.y;
+    return move_enemy(a, x, y);
 }
 
 static void die_update(actor_t *a, foe_t *f) {

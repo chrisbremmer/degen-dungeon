@@ -95,10 +95,28 @@ static void flick(void) {
     projectile_launch(CHIP_SLOT, &PLAYER.pos, (UBYTE)((DIR_UP - aim_direction) * 64));
 }
 
-// Chase on the open carpet. All coordinates use 32 subpixels per pixel.
-static void clamp_enemy(actor_t *a) {
-    a->pos.x = MIN(MAX((WORD)a->pos.x, PX_TO_SUBPX(15)), PX_TO_SUBPX(129));
-    a->pos.y = MIN(MAX((WORD)a->pos.y, PX_TO_SUBPX(23)), PX_TO_SUBPX(105));
+// Bit zero is the leftmost 16px cell of the carpet. check_layouts.py
+// cross-checks these masks against GB Studio's 8px collision maps.
+static const UBYTE obstacles[6][6] = {
+    {0,0,0x24,0,0,0}, {0,4,0,0x40,6,0}, {0,0x20,0,4,0x60,0},
+    {0,0,0x60,0x20,2,0}, {0,0x24,0,0,0x24,0}, {0,0,4,4,0x60,0}
+};
+static const UBYTE bit_at[] = {0,1,2,4,8,16,32,64,128};
+
+static UBYTE blocked(UWORD x, UWORD y) {
+    if (layout == 6) return FALSE;
+    UBYTE cols = bit_at[(x + 32u) >> 9] | bit_at[(x + 479u) >> 9];
+    const UBYTE *rows = obstacles[layout];
+    return cols & (rows[((y - 224u) >> 9) - 1] | rows[((y + 223u) >> 9) - 1]);
+}
+
+// Move per axis so pursuers can slide along cover. A roll stops on contact.
+static UBYTE move_enemy(actor_t *a, WORD x, WORD y) {
+    UWORD nx = MIN(MAX(x, PX_TO_SUBPX(15)), PX_TO_SUBPX(129));
+    UWORD ny = MIN(MAX(y, (layout == 6 ? 1760 : 736)), PX_TO_SUBPX(105));
+    if (!blocked(nx, a->pos.y)) a->pos.x = nx;
+    if (!blocked(a->pos.x, ny)) a->pos.y = ny;
+    return x != a->pos.x || y != a->pos.y;
 }
 
 static void chase(actor_t *enemy, UBYTE speed, UBYTE retreat) {
@@ -116,9 +134,8 @@ static void chase(actor_t *enemy, UBYTE speed, UBYTE retreat) {
     WORD vx = ((x >> 1) * speed) / (distance >> 1);
     WORD vy = ((y >> 1) * speed) / (distance >> 1);
     if (retreat) { vx = -vx; vy = -vy; }
-    enemy->pos.x += dx < 0 ? -vx : vx;
-    enemy->pos.y += dy < 0 ? -vy : vy;
-    clamp_enemy(enemy);
+    move_enemy(enemy, enemy->pos.x + (dx < 0 ? -vx : vx),
+               enemy->pos.y + (dy < 0 ? -vy : vy));
     actor_set_dir(enemy, facing, TRUE);
 }
 
@@ -219,9 +236,7 @@ static void damage(UBYTE id, UBYTE amount, point16_t *direction) {
     WORD x = enemy->pos.x, y = enemy->pos.y;
     if (direction->x) x += direction->x > 0 ? 128 : -128;
     if (direction->y) y += direction->y > 0 ? 128 : -128;
-    enemy->pos.x = x;
-    enemy->pos.y = y;
-    clamp_enemy(enemy);
+    move_enemy(enemy, x, y);
     actor_set_frames(enemy, 12, 13); // Hurt
     dd_hit_pause = 3;
     if (!f->hp) {
