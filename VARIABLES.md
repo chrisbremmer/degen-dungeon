@@ -11,3 +11,6 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `hp`, `heat`, `chips` | Player half-hearts (6), Heat pips (0), and starting chips (10). |
 | `dd_prev_hp`, `dd_prev_heat`, `dd_prev_chips`, `dd_prev_stress` | Last displayed values, invalidated when the HUD is initialized. |
 | `spawn_timer` | Counts down 30 harmless blinking frames before the practice critter chases. |
+| `enemy_hp` | Practice critter health, 4 to 0. Zero stops further hits and pursuit. |
+| `last_damage` | Most recent accepted enemy hit, reset on room entry. |
+| `dd_hit_pause` | Three frozen frames following a hit. |

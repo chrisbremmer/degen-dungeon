@@ -8,7 +8,20 @@
  #include "camera.h"
  #include "linked_list.h"
  #include "ui.h"
-@@ -74,6 +75,7 @@
+@@ -63,6 +64,12 @@
+         switch (script_runner_update()) {
+             case RUNNER_DONE:
+             case RUNNER_IDLE: {
++                // Keep the impact frame in OAM while simulation time stands still.
++                if (dd_hit_pause) {
++                    --dd_hit_pause;
++                    wait_vbl_done();
++                    break;
++                }
+                 input_update();
+                 if (INPUT_SOFT_RESTART) {
+                     // kill all threads and clear VM memory
+@@ -74,6 +81,7 @@
                  if (!VM_ISLOCKED()) {
                      if (joy != 0) events_update();                      // update joypad events (must be the first)
                      if (!pause_state_update) state_update();                                     // update current scene, depending on its type
@@ -16,7 +29,19 @@
                      if ((game_time & 0x0F) == 0x00) timers_update();    // update timers
                      music_events_update();                              // update music events
                  }
-@@ -172,6 +174,7 @@
+@@ -82,10 +90,10 @@
+ 
+                 camera_update();
+                 scroll_update();
++                if (projectiles_active_head) projectiles_update();
+                 actors_update();
+                 actors_render();
+                 if (projectiles_active_head) {
+-                    projectiles_update();                               // update projectiles
+                     projectiles_render();                               // render projectiles
+                 }
+                 ui_update();
+@@ -172,6 +180,7 @@
  
                  player_init();
                  state_init();

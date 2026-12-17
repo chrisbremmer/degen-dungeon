@@ -2,6 +2,7 @@
 
 #include "combat.h"
 #include "actor.h"
+#include "macro.h"
 #include "input.h"
 #include "dd_hud.h"
 
@@ -12,6 +13,8 @@
 extern UBYTE adv_state;
 static UBYTE hp, heat;
 static UBYTE spawn_timer;
+static UBYTE enemy_hp, last_damage;
+UBYTE dd_hit_pause;
 #define CRITTER actors[1]
 static UWORD chips;
 static UBYTE dash_invulnerable;
@@ -19,6 +22,8 @@ static UBYTE aim_direction;
 static UBYTE fire_timer;
 
 void dd_init(void) BANKED {
+    dd_hit_pause = last_damage = 0;
+    enemy_hp = 4;
     spawn_timer = 30;
     CRITTER.pos.y = PX_TO_SUBPX(100);
     hp = 6;
@@ -65,6 +70,10 @@ static void approach(actor_t *enemy) {
 }
 
 static void update_critter(void) {
+    if (!enemy_hp) {
+        CRITTER.flags |= ACTOR_FLAG_HIDDEN;
+        return;
+    }
     if (spawn_timer) {
         --spawn_timer;
         if (spawn_timer & 4) CRITTER.flags |= ACTOR_FLAG_HIDDEN;
@@ -88,6 +97,24 @@ void dd_update(void) BANKED {
     fire_timer = 16;
 }
 
+// Appendix A. Enemy damage, feedback and kill credit have one entry point.
+static void damage(actor_t *enemy, UBYTE amount, point16_t *direction) {
+    last_damage = amount;
+    enemy_hp = enemy_hp > amount ? enemy_hp - amount : 0;
+    WORD x = enemy->pos.x, y = enemy->pos.y;
+    if (direction->x) x += direction->x > 0 ? 128 : -128;
+    if (direction->y) y += direction->y > 0 ? 128 : -128;
+    // Clamp the 14px body against the four walls of the practice room.
+    enemy->pos.x = MIN(MAX(x, PX_TO_SUBPX(15)), PX_TO_SUBPX(129));
+    enemy->pos.y = MIN(MAX(y, PX_TO_SUBPX(23)), PX_TO_SUBPX(105));
+    actor_set_frames(enemy, 12, 13); // Hurt
+    dd_hit_pause = 3;
+    if (!enemy_hp) {
+        if (heat < 5) ++heat;
+        if (chips < 999) ++chips;
+    }
+}
+
 // Each 8px projectile is centered in its 16px frame. Check the leading
 // corners each frame, including the launch frame next to a wall.
 UBYTE dd_impact(projectile_t *shot) BANKED {
@@ -102,6 +129,10 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
     if (shot->delta_pos.y) {
         UBYTE y = shot->delta_pos.y > 0 ? bottom : top;
         if (tile_col_test_range_x(COLLISION_ALL, y, left, right)) return TRUE;
+    }
+    if (!spawn_timer && enemy_hp && bb_intersects(&shot->def.bounds, &shot->pos, &CRITTER.bounds, &CRITTER.pos)) {
+        damage(&CRITTER, 2, &shot->delta_pos);
+        return TRUE;
     }
     return FALSE;
 }
