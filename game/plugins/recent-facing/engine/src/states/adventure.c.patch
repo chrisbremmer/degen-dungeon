@@ -1,0 +1,34 @@
+--- a/src/states/adventure.c
++++ b/src/states/adventure.c
+@@ -489,7 +489,6 @@
+ static void handle_dir_input(void) {
+     WORD target_x = 0;
+     WORD target_y = 0;
+-    static UBYTE facing_priority_axis = DIR_PRIORITY_NONE;
+ #ifdef FEAT_ADVENTURE_RUN
+     const WORD max_vel = (adv_state == RUN_STATE) ? adv_run_vel : adv_walk_vel;
+     const WORD base_acc = (adv_state == RUN_STATE) ? adv_run_acc : adv_walk_acc;
+@@ -516,21 +515,10 @@
+         target_x = (target_x >> 1) + (target_x >> 2);
+         target_y = (target_y >> 1) + (target_y >> 2);
+     }
+-#if INPUT_ADVENTURE_DIRECTION_TYPE == DIRECTION_TYPE_4_WAY
+-    // Update facing priority axis
+-    if ((left | right) && !(up | down)) {
+-        facing_priority_axis = DIR_PRIORITY_HORIZONTAL;
+-    } else if ((up | down) && !(left | right)) {
+-        facing_priority_axis = DIR_PRIORITY_VERTICAL;
+-    } else if (!(left | right | up | down)) {
+-        facing_priority_axis = DIR_PRIORITY_NONE;
+-    }
+-#endif
+-    // Determine facing based on which axis was pressed first
+     if ((left | right) && (up | down)) {
+ #if INPUT_ADVENTURE_DIRECTION_TYPE == DIRECTION_TYPE_4_WAY
+-        // Both axes pressed, respect whichever axis was pressed first
+-        if (facing_priority_axis == DIR_PRIORITY_HORIZONTAL) {
++        // Face the last D-pad press while walking diagonally.
++        if (INPUT_RECENT_LEFT || INPUT_RECENT_RIGHT) {
+             facing_dir = left ? DIR_LEFT : DIR_RIGHT;
+         } else {
+             facing_dir = up ? DIR_UP : DIR_DOWN;

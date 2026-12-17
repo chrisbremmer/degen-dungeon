@@ -1,0 +1,89 @@
+{
+  "_resourceType": "engineFieldValues",
+  "engineFieldValues": [
+    {
+      "id": "fade_style",
+      "value": 0
+    },
+    {
+      "id": "FEAT_PLATFORM_COYOTE_TIME",
+      "value": 0
+    },
+    {
+      "id": "FEAT_PLATFORM_DROP_THROUGH",
+      "value": 0
+    },
+    {
+      "id": "SHOOTER_MOVEMENT_TYPE",
+      "value": "MOVEMENT_TYPE_LOCK_PERPENDICULAR"
+    },
+    {
+      "id": "SHOOTER_TRIGGER_ACTIVATION",
+      "value": "ON_PLAYER_COLLISION"
+    },
+    {
+      "id": "SHOOTER_WALL_COLLISION_GROUP",
+      "value": "COLLISION_GROUP_NONE"
+    },
+    {
+      "id": "PROJECTILES_COLLISION_SPREAD",
+      "value": "EVERY_FRAME"
+    },
+    {
+      "id": "INPUT_ADVENTURE_MOVE_TYPE",
+      "value": "MOVE_TYPE_8_WAY"
+    },
+    {
+      "id": "INPUT_ADVENTURE_DIRECTION_TYPE",
+      "value": "DIRECTION_TYPE_4_WAY"
+    },
+    {
+      "id": "adv_walk_vel",
+      "value": 4096
+    },
+    {
+      "id": "adv_walk_acc",
+      "value": 1024
+    },
+    {
+      "id": "adv_dec",
+      "value": 1024
+    },
+    {
+      "id": "adv_turn_acc",
+      "value": 1024
+    },
+    {
+      "id": "FEAT_ADVENTURE_RUN",
+      "value": 0
+    },
+    {
+      "id": "FEAT_ADVENTURE_DASH",
+      "value": 0
+    },
+    {
+      "id": "INPUT_ADVENTURE_DASH",
+      "value": "DASH_INPUT_B"
+    },
+    {
+      "id": "adv_dash_active",
+      "value": 0
+    },
+    {
+      "id": "adv_dash_mask",
+      "value": 251
+    },
+    {
+      "id": "adv_dash_dist",
+      "value": 1024
+    },
+    {
+      "id": "adv_dash_frames",
+      "value": 8
+    },
+    {
+      "id": "adv_dash_ready_frames",
+      "value": 40
+    }
+  ]
+}

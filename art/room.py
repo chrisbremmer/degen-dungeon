@@ -72,8 +72,8 @@ def room():
             box(x,y+1,1,14,WALL[0])
             box(x,y+4,4,8,WALL[2])
             box(x+1,y+5,1,6,WALL[1])
-        box(70,y+1,20,14,VELVET[2])
-        for x in [71,74,84,87]:
+        box(72,y+1,16,14,VELVET[2])
+        for x in [72,74,84,87]:
             box(x,y+2,1,12,VELVET[1])
         box(79,y+1,2,14,WALL[3])
         stamp(im,74,y+1,"""
@@ -83,9 +83,9 @@ def room():
         ...300003... ....3333....""",VELVET)
     for x in (0,144):
         for y in range(16,112,16):
-            box(x+1,y,14,16,WALL[2])
+            box(x+1,y,14,16,VELVET[2])
             box(x+3,y,10,16,WALL[3])
-            for dx in [2,13]: box(x+dx,y,1,16,WALL[1])
+            for dx in [2,13]: box(x+dx,y,1,16,VELVET[1])
             box(x+5,y,6,15,VELVET[2])
             box(x+6,y,1,14,VELVET[1])
             stamp(im,x+4,y+3,"""
