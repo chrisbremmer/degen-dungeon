@@ -552,9 +552,437 @@
           ]
         }
       ]
+    },
+    {
+      "id": "2f2da345-a123-5957-a010-c59f1f64821e",
+      "name": "Shake",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "6d4fcbc7-ca97-5fb0-ae05-9fc24d20e88a",
+          "frames": [
+            {
+              "id": "e95174ef-48b0-5c60-9c4d-a5175414463d",
+              "tiles": [
+                {
+                  "id": "13d6fd3c-e162-531b-991a-7ffe6116d7cf",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 128,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "79715a78-c6f9-53d1-9f20-8b77f9cce892",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 136,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b55dca36-80ce-5d2d-b561-0858ebe0774e",
+          "frames": [
+            {
+              "id": "0244246e-cb9a-5d84-9d50-9f5319c81358",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "566eb2b0-8442-55a6-a1fb-aee0ace7fa22",
+          "frames": [
+            {
+              "id": "d3b6e6c5-2437-54dd-a21f-7c6ed37a05d0",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "4ae5e5f1-c998-5f81-b6c9-e9f0ee2ae313",
+          "frames": [
+            {
+              "id": "90cc2543-f236-537a-8e0b-3c63998a7718",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "9f632259-2e5d-5070-9534-dc72608e6a86",
+          "frames": [
+            {
+              "id": "6d5a9ac8-8cc1-5c1c-8d65-43563db87b15",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "97d30f46-4755-5b12-b682-c7b2999f24f9",
+          "frames": [
+            {
+              "id": "e5802fc9-82b2-5e23-aa30-4ad5bb548601",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "a602ddca-44fe-51fc-8a9d-7ebc57ad6a9e",
+          "frames": [
+            {
+              "id": "8cdb0bbe-a0f5-560e-a20a-0becc07ac6b0",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "60061207-5fd0-5a2f-a181-e6ffc9fcb6af",
+          "frames": [
+            {
+              "id": "3390c410-dc28-5cae-849b-8f9ba5f7ee45",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a7ac015f-85f5-5ac2-b51e-53059f40840c",
+      "name": "Tumble",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "cd666b9b-9528-5b7e-bb08-d8838563223a",
+          "frames": [
+            {
+              "id": "4e89e1a6-c35c-5d9f-b4db-4f8c134896b4",
+              "tiles": [
+                {
+                  "id": "29a7362c-4d5a-56c6-b82f-a05272ac816d",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 144,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "80016886-fd88-54f4-9332-564abb30346f",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 152,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dd5f6cfe-6e6b-556a-a036-89cc862fb663",
+          "frames": [
+            {
+              "id": "bc8c7e42-5457-501f-88b0-7baad333affd",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "820a1ddd-2ec3-5c8a-8fde-d3efd6c09bda",
+          "frames": [
+            {
+              "id": "15c8576a-07e7-55f1-b2fc-fe7c47dbfaa2",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "7f6c1da4-99f9-59e2-b61c-66d772292750",
+          "frames": [
+            {
+              "id": "40e6ad7a-6258-5bff-a1bf-7a88b42bb90f",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "155e1cda-bfe7-5e19-826c-20dbfa92c56f",
+          "frames": [
+            {
+              "id": "de0f05ab-8438-5903-83c6-b164db4fe654",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "0a32d596-541c-5faf-81bd-c72d19aaf83a",
+          "frames": [
+            {
+              "id": "af114bcc-cf78-5beb-b996-71112a5d465f",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "43d46f71-e2f9-5a6d-9dc8-236aa14a789e",
+          "frames": [
+            {
+              "id": "480bd081-ff0f-5cf4-a791-3127f69b0cc5",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "3f62009a-61e2-5914-b582-84191a2846cd",
+          "frames": [
+            {
+              "id": "bc4054b8-428f-55b6-aeb3-3834d3688e42",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "60a9c11f-2a89-576e-a6d5-d7c56d8ef037",
+      "name": "Roll",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "bd711af2-7458-5390-ae86-ef921e30ff5b",
+          "frames": [
+            {
+              "id": "cf929a0a-045e-5515-93f6-1d8fe5907977",
+              "tiles": [
+                {
+                  "id": "800a991c-1d07-5529-9831-8dbce2a4fd69",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 160,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "cbcba287-9ae4-5ee6-b5e3-031c9bb3b179",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 168,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fbc2d05f-b966-538a-8e1b-1be31e3b12b0",
+          "frames": [
+            {
+              "id": "3d42b21a-474a-5e9d-9287-146da81fc9db",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "1504f662-5c0d-5421-a5b0-a6089284ec96",
+          "frames": [
+            {
+              "id": "6f3099ca-da48-540d-a644-a041d2fc5df3",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "37815344-e4d0-5a1a-afa1-0b47d16137a6",
+          "frames": [
+            {
+              "id": "4d958a33-c862-5651-a5e8-b9cc9f17f6ba",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "8e0975ed-ed70-5960-aa71-8d85dbd85c6b",
+          "frames": [
+            {
+              "id": "6b02ea4c-5df4-5665-a55b-82a98f334681",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "5d22662b-fae7-5216-ba43-4975d178c863",
+          "frames": [
+            {
+              "id": "6666162b-e3f3-51eb-9597-61cda32f2dc8",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "67dad12c-da6a-57c0-8f51-624f9f637b83",
+          "frames": [
+            {
+              "id": "936d6c74-d049-5bbb-9064-c74d1daff16f",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "0332fc29-270b-59da-8e65-a949acf57ed1",
+          "frames": [
+            {
+              "id": "6ac0469f-27a0-52c1-ab6f-0e77009ebbb5",
+              "tiles": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e76bac00-d4cc-5f62-a67c-ce866e4cded5",
+      "name": "Stun",
+      "animationType": "fixed",
+      "flipLeft": false,
+      "animations": [
+        {
+          "id": "6cd6b4d0-446f-5cc0-9e6d-4cf010a7f038",
+          "frames": [
+            {
+              "id": "1bb9c9cd-2714-53c1-81f5-20c8b4752484",
+              "tiles": [
+                {
+                  "id": "722dec07-8e62-5e1c-adf9-daa53dc5ad0d",
+                  "x": 0,
+                  "y": 0,
+                  "sliceX": 176,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                },
+                {
+                  "id": "e9abf5fc-4cc0-519c-bf6c-24af457612e0",
+                  "x": 8,
+                  "y": 0,
+                  "sliceX": 184,
+                  "sliceY": 0,
+                  "flipX": false,
+                  "flipY": false,
+                  "palette": 0,
+                  "paletteIndex": 2,
+                  "objPalette": "OBP0",
+                  "priority": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2ed969aa-5b48-526d-a5be-af6b45b44a86",
+          "frames": [
+            {
+              "id": "ed248726-5ecd-5108-8459-cf1ab96e9ace",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "8d70a93b-4bcc-5d99-bd52-aabba8f2ebf9",
+          "frames": [
+            {
+              "id": "156c3a08-819f-5cec-b138-5c5b3f2f7d8c",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "4d8f0947-f402-51ab-89f5-97b4c0db61d9",
+          "frames": [
+            {
+              "id": "21ad701b-6bbf-5d43-b853-e487bed668c7",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "7414c5dc-b2bd-54ad-8f38-8829bd45d704",
+          "frames": [
+            {
+              "id": "3ab2c654-a661-5441-bd3a-8ef5a287abba",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "c969497a-69ee-5723-8409-54a924905089",
+          "frames": [
+            {
+              "id": "c6c543ab-0df9-522f-9e07-8c084a1448c8",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "0e9f3745-7950-528d-a666-1adc57bf8279",
+          "frames": [
+            {
+              "id": "9826fa86-e8a0-56f0-ab11-bc933f211db7",
+              "tiles": []
+            }
+          ]
+        },
+        {
+          "id": "1662f833-012f-5ded-b0f1-8dccb2bf5d6b",
+          "frames": [
+            {
+              "id": "40768fb1-9da0-5a99-a8ed-6aa7f651b0b3",
+              "tiles": []
+            }
+          ]
+        }
+      ]
     }
   ],
-  "numTiles": 16,
+  "numTiles": 24,
   "canvasOriginX": 0,
   "canvasOriginY": 0,
   "canvasWidth": 16,
@@ -565,7 +993,7 @@
   "boundsHeight": 14,
   "animSpeed": 7,
   "filename": "die.png",
-  "width": 128,
+  "width": 192,
   "height": 16,
-  "checksum": "b4a583efd6b357e7138743403a05596ac07d983f"
+  "checksum": "933ba4b169c68839fd9a2334f1bc0694d1b5f019"
 }

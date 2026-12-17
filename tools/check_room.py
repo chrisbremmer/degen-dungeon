@@ -47,9 +47,50 @@ def pool(rom):
     print("PASS pooled blink, isolated kill, shot budget and restart")
 
 
+def restart(g, *keys):
+    g.tick(140, True)
+    g.button("start")
+    g.tick(4, True)
+    for key in keys:
+        g.button_press(key)
+    g.tick(42, True)
+    for key in keys:
+        g.button_release(key)
+
+
+def pose(g):
+    return tuple(sorted((s.x, s.y, s.tile_identifier)
+                        for s in map(g.get_sprite, range(40))
+                        if s.on_screen and s.attr_palette_number == 2))
+
+
+def die(rom):
+    with boot(rom) as g:
+        restart(g, "b")
+        frames = []
+        for _ in range(160):
+            g.tick()
+            frames.append(pose(g))
+        start = next(i for i in range(30, 100)
+                     if frames[i][0][1] - frames[i-1][0][1] == 3)
+        tell = frames[start-24:start]
+        expect(len(set(tell)), 2, "two shake poses")
+        for i in range(24):
+            expect(tell[i], tell[(i // 3 % 2) * 3], "shake every three frames")
+        assert tell[0] != tell[3] and frames[start-25] not in tell
+        y = tell[0][0][1]
+        expect([p[0][1]-y for p in frames[start:start+16]],
+               list(range(3, 49, 3)), "48px roll")
+        stun = frames[start+16:start+46]
+        expect(len(set(stun)), 1, "30 still frames")
+        assert stun[0] != frames[start+15] and stun[0] != frames[start+46]
+        expect(health(g), 5, "roll contact cost half a heart")
+    print("PASS Loaded Die shakes for 24, rolls 48 px, then stops for 30")
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, default=ROM)
     data = parser.parse_args().rom.read_bytes()
     print("ROM SHA-256", sha256(data).hexdigest())
     pool(data)
+    die(data)

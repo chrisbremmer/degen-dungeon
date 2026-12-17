@@ -49,6 +49,11 @@ static void spawn(UBYTE id, UBYTE x, UBYTE y) {
 
 static void spawn_wave(void) {
     spawn_timer = 31;
+    // Hold B during a restart to isolate the roll and its recovery.
+    if (joypads.joy0 & J_B) {
+        spawn(4, 80, 24);
+        return;
+    }
     spawn(1, 32, 40);
     spawn(2, 128, 40);
     spawn(3, 80, 32);
@@ -131,6 +136,8 @@ static void player_hit(UBYTE amount) {
     }
 }
 
+#include "dd_attacks.h"
+
 static void update_pool(void) {
     if (spawn_timer == 31) spawn_wave();
     if (spawn_timer) --spawn_timer;
@@ -149,7 +156,8 @@ static void update_pool(void) {
             player_hit(1);
             if (!hp) return;
         }
-        chase(a, 16, FALSE);
+        if (i < 4) chase(a, 16, FALSE);
+        else die_update(a, &foes[i]);
     }
 }
 
