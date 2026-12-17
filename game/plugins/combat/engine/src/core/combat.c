@@ -368,6 +368,9 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         if (tile_col_test_range_x(COLLISION_ALL, y, left, right)) return TRUE;
     }
     if (dd_next || !room_number) return TRUE;
+    // The engine keeps projectiles moving behind the build card. Resolve
+    // wall hits there, but don't inflict unseen damage on either side.
+    if (menu == DD_BUILD) return FALSE;
     if (shot->def.collision_group == COLLISION_GROUP_2) {
         if (!hp) return TRUE;
         if (!bb_intersects(&shot->def.bounds, &shot->pos, &PLAYER.bounds, &PLAYER.pos)) return FALSE;
