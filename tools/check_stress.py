@@ -1,4 +1,4 @@
-"""Exercise the Milestone 1 stress room for 600 emulated display frames."""
+"""Exercise the Milestone 1 stress room for 600 display frames or five minutes."""
 from argparse import ArgumentParser
 from hashlib import sha256
 from io import BytesIO
@@ -9,7 +9,6 @@ from pyboy import PyBoy
 from check_combat import ROM, expect, objects, player
 
 
-TICKS = 600
 CGB_REFRESH_HZ = 4194304 / 70224
 
 
@@ -19,7 +18,7 @@ def stress_indicator(game):
     return sum(n for n, rgb in badge.getcolors() if rgb[0] >= 200) > 10
 
 
-def measure(game):
+def measure(game, ticks):
     # Use a closed eight-direction path, with one new direction every 24 ticks.
     path = (("right",), ("right", "up"), ("up",), ("up", "left"),
             ("left",), ("left", "down"), ("down",), ("down", "right"))
@@ -31,7 +30,7 @@ def measure(game):
     full = changed = repeats = longest = 0
     max_chips = max_cards = 0
 
-    for tick in range(TICKS):
+    for tick in range(ticks):
         direction = path[(tick // 24) % len(path)]
         if direction != held:
             for key in held:
@@ -64,18 +63,18 @@ def measure(game):
     for key in held:
         game.button_release(key)
     print(f"Load: 4 enemies, peaks of {max_chips} chips and {max_cards} cards. "
-          f"All 5 shots: {full}/{TICKS} frames ({full/TICKS:.1%}).")
-    print(f"Projectile positions changed on {changed}/{TICKS} display ticks "
-          f"({changed/TICKS:.1%}, ~{CGB_REFRESH_HZ*changed/TICKS:.2f} updates/s). "
+          f"All 5 shots: {full}/{ticks} frames ({full/ticks:.1%}).")
+    print(f"Projectile positions changed on {changed}/{ticks} display ticks "
+          f"({changed/ticks:.1%}, ~{CGB_REFRESH_HZ*changed/ticks:.2f} updates/s). "
           f"Longest unchanged run: {longest} ticks. Emulator estimate only.")
     expect((max_chips, max_cards), (2, 3), "projectile maxima")
     expect(player_moved, True, "player moved under load")
     expect(actors_moved, True, "enemy positions changed")
-    if full / TICKS < 0.85:
+    if full / ticks < 0.85:
         raise AssertionError("five simultaneous shots on fewer than 85% of frames")
 
 
-def stress(rom):
+def stress(rom, ticks=600):
     game = PyBoy(BytesIO(rom), window="null", sound_emulated=False)
     try:
         game.set_emulation_speed(0)
@@ -85,7 +84,7 @@ def stress(rom):
         game.button("select")
         game.tick(100, True)
         expect(stress_indicator(game), True, "stress HUD")
-        measure(game)
+        measure(game, ticks)
         # Release movement completely. A single Select press must return us
         # to the practice room with the one critter and no automatic shots.
         game.tick(4, True)
@@ -102,6 +101,8 @@ def stress(rom):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, default=ROM)
-    data = parser.parse_args().rom.read_bytes()
+    parser.add_argument("--soak", action="store_true", help="run five emulated minutes")
+    args = parser.parse_args()
+    data = args.rom.read_bytes()
     print("ROM SHA-256", sha256(data).hexdigest())
-    stress(data)
+    stress(data, round(300 * CGB_REFRESH_HZ) if args.soak else 600)
