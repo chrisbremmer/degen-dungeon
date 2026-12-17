@@ -140,6 +140,33 @@ def waves(rom):
         assert frames[spawn+30] not in blink
     print("PASS wave two arrives 30 frames after the last hit and blinks for 30")
 
+def scorecard(g, title):
+    from m2_summary import COMMON, encode, heading
+    # Check the tile map AND the heading pixels in signed background VRAM.
+    expected = bytes(b for tile in heading(title) for b in encode(tile))
+    indices = [g.memory[0x9800 + y*32 + x] for y in (3, 4) for x in range(4, 16)]
+    expect(indices, list(range(len(COMMON), len(COMMON)+24)), "heading map")
+    start = 0x9000 + len(COMMON)*16
+    expect(bytes(g.memory[1, start:start+len(expected)]), expected, title)
+    for palette in range(4):
+        expect(objects(g, palette), [], "no active sprites on scorecard")
+
+
+def bust(rom):
+    with boot(rom) as g:
+        g.tick(730, True)
+        expect(health(g), 0, "final half-heart gone")
+        scorecard(g, "BUSTED")
+        quip = list(g.memory[0x9943:0x9951])
+        g.button("a")
+        g.tick(140, True)
+        expect(health(g), 6, "A restarts")
+        expect(len(objects(g, 2)), 6, "fresh wave")
+        g.tick(600, True)
+        scorecard(g, "BUSTED")
+        assert quip != list(g.memory[0x9943:0x9951])
+    print("PASS zero health shows BUSTED, A restarts, next excuse rotates")
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path, default=ROM)
@@ -149,3 +176,4 @@ if __name__ == "__main__":
     die(data)
     cards(data)
     waves(data)
+    bust(data)

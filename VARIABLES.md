@@ -19,7 +19,9 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `HEALTH_SCALE` | Enemy health multiplier, currently 1 pending room timing on hardware. |
 | `last_damage` | Most recent accepted enemy hit, reset on room entry. |
 | `dd_hit_pause` | Three frozen frames following a hit. |
-| `hurt_timer` | 60 frames after an accepted player hit. Nonzero shields further hits and controls flicker. Zero HP freezes practice until Start restarts. |
+| `hurt_timer` | 60 frames after an accepted player hit. Nonzero shields further hits and controls flicker. |
+| `finished` | Freezes the room while the scorecard is visible. A and Start restart the scene. |
+| `dd_excuse` | Next excuse, 0–7. Advances on a bust and resets at power-on. |
 
 ## Development flags
 

@@ -5,7 +5,9 @@
 #include "data_manager.h"
 #include "macro.h"
 #include "input.h"
+#include "events.h"
 #include "dd_hud.h"
+#include "dd_summary.h"
 #include "dd_debug.h"
 #include <rand.h>
 
@@ -19,6 +21,7 @@ static UBYTE hurt_timer;
 static UBYTE hp, heat;
 static UBYTE spawn_timer, last_damage, enemies_alive;
 static UBYTE drill, wave, wave_delay, kills;
+static UBYTE finished;
 UBYTE dd_hit_pause;
 
 // Actor order is the same in each layout. Indices 1..3 are critters,
@@ -80,7 +83,7 @@ static void spawn_wave(void) {
 void dd_init(void) BANKED {
     stress_init();
     dd_hit_pause = last_damage = 0;
-    wave = wave_delay = kills = drill = 0;
+    wave = wave_delay = kills = drill = finished = 0;
     hurt_timer = enemies_alive = spawn_timer = 0;
     // Keep the pool out of the first scene repaint until the scripts finish.
     if (actors_len == POOL_SIZE + 1) {
@@ -208,15 +211,27 @@ static void update_fire(void) {
     fire_timer = 16;
 }
 
+static void finish_room(void) {
+    finished = pause_state_update = TRUE;
+    PLAYER.flags |= ACTOR_FLAG_HIDDEN;
+    for (UBYTE i = 1; i <= POOL_SIZE; ++i) deactivate_actor(&actors[i]);
+    projectiles_init();
+    // Point A at this scene's Start script until the next scene load.
+    input_slots[4] = input_slots[7];
+    dd_hud(hp, heat, chips, FALSE);
+    if (hp) dd_win(kills, chips);
+    else dd_summary(kills, chips, wave);
+}
+
 void dd_update(void) BANKED {
+    if (finished) return;
     if (dd_stress) {
         stress_update();
         update_fire();
         return;
     }
     if (!hp) {
-        projectiles_init();
-        dd_hud(hp, heat, chips, FALSE);
+        finish_room();
         return;
     }
     if (hurt_timer) --hurt_timer;
