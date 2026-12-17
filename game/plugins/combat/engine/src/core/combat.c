@@ -34,6 +34,8 @@ static UWORD chips;
 static UBYTE dash_invulnerable;
 static UBYTE aim_direction;
 static UBYTE fire_timer;
+extern projectile_t projectiles[MAX_PROJECTILES];
+static UBYTE sampled[MAX_PROJECTILES];
 
 #include "dd_stress.h"
 
@@ -84,6 +86,8 @@ void dd_init(void) BANKED {
     stress_init();
     dd_hit_pause = last_damage = 0;
     wave = wave_delay = kills = drill = finished = gate_open = 0;
+    attempts = hits = 0;
+    elapsed = 0;
     hurt_timer = enemies_alive = spawn_timer = 0;
     // Keep the pool out of the first scene repaint until the scripts finish.
     if (actors_len == POOL_SIZE + 1) {
@@ -112,7 +116,10 @@ static UBYTE shots_alive(void) {
 }
 
 static void flick(void) {
-    if (shots_alive() >= CHIP_LIMIT) return;
+    if (shots_alive() >= CHIP_LIMIT || !projectiles_inactive_head) return;
+    // Tag the actual slot. A slow 20th chip can hit after the 21st launches.
+    sampled[projectiles_inactive_head - projectiles] = attempts < 20;
+    if (attempts < 20) ++attempts;
     // GB Studio's direction enum starts at down, its angles start at up.
     projectile_launch(CHIP_SLOT, &PLAYER.pos, (UBYTE)((DIR_UP - aim_direction) * 64));
 }
@@ -162,6 +169,7 @@ static void player_hit(UBYTE amount) {
 
 static void update_pool(void) {
     if (!wave) {
+        room_start = sys_time;
         wave = 1;
         drill = joypads.joy0 & (J_B | J_DOWN | J_RIGHT | J_UP);
         if (drill & (drill - 1)) drill = 0;
@@ -229,6 +237,13 @@ void dd_update(void) BANKED {
         stress_update();
         update_fire();
         return;
+    }
+    if (wave && !gate_open && elapsed < 999) {
+        // Include hit pauses, exclude time spent walking to the exit.
+        if ((UWORD)(sys_time - room_start) >= 60) {
+            room_start += 60;
+            ++elapsed;
+        }
     }
     if (!hp) {
         finish_room();
@@ -317,6 +332,7 @@ UBYTE dd_impact(projectile_t *shot) BANKED {
         do { roll = rand(); } while (roll >= 200);
         if (roll % 100 < heat * 10) amount *= 2;
 #endif
+        if (sampled[shot - projectiles]) ++hits;
         damage(i, amount, &shot->delta_pos);
         return TRUE;
     }

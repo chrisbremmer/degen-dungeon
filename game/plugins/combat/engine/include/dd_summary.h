@@ -11,6 +11,13 @@
 #define DD_HEADING_FIRST (sizeof(dd_sheet_base) / 16u)
 
 static UBYTE dd_excuse;
+static UBYTE attempts, hits;
+static UWORD room_start, elapsed;
+
+static void dd_pair(UBYTE x, UBYTE n) {
+    set_bkg_tile_xy(x, 9, n / 10);
+    set_bkg_tile_xy(x + 1, 9, n % 10);
+}
 
 static void dd_clear_exit(void) {
     static const UBYTE gate_map[] = {
@@ -46,6 +53,10 @@ static void dd_scorecard(UBYTE kills, UWORD stack, UBYTE round, UBYTE won) {
     set_bkg_tile_xy(14, 7, hundreds);
     set_bkg_tile_xy(15, 7, tens);
     set_bkg_tile_xy(16, 7, (UBYTE)stack);
+    dd_pair(7, hits);
+    dd_pair(10, attempts);
+    set_bkg_tile_xy(13, 9, elapsed / 100);
+    dd_pair(14, elapsed % 100);
     set_bkg_tiles(3, 10, 14, 2, quip);
 }
 

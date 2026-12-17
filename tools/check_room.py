@@ -157,6 +157,7 @@ def bust(rom):
         g.tick(730, True)
         expect(health(g), 0, "final half-heart gone")
         scorecard(g, "BUSTED")
+        expect(list(g.memory[0x9927:0x992c]), [0, 0, 38, 0, 0], "no shots fired")
         quip = list(g.memory[0x9943:0x9951])
         g.button("a")
         g.tick(140, True)
@@ -184,7 +185,25 @@ def clear(rom):
         expect(g.memory[0x98d0], 2, "second wave")
         expect(g.memory[0x98e7], 6, "six kills")
         expect(list(g.memory[0x98ee:0x98f1]), [0, 1, 6], "six chips credited")
+        expect(list(g.memory[0x9927:0x992c]), [0, 8, 38, 2, 0], "first 20 launches")
+        expect(list(g.memory[0x992d:0x9930]), [0, 0, 8], "timer stops before exit walk")
     print("PASS gate unlock, projectile cleanup and exit to CLEAR with 16 chips")
+
+def pressure(rom):
+    from check_stress import manual_fire, measure, stress_indicator
+    with boot(rom) as g:
+        g.tick(135, True)
+        g.button("select")
+        g.tick(100, True)
+        expect(stress_indicator(g), True, "Pressure Table HUD")
+        measure(g, 600)
+        manual_fire(g)
+        g.button("select")
+        g.tick(120, True)
+        expect(stress_indicator(g), False, "room HUD restored")
+        expect(player(g), (80, 96), "back at the door")
+        expect(len(objects(g, 2)), 6, "pool restored")
+    print("PASS Pressure Table round trip, full load and manual shooting")
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
@@ -197,3 +216,4 @@ if __name__ == "__main__":
     waves(data)
     bust(data)
     clear(data)
+    pressure(data)

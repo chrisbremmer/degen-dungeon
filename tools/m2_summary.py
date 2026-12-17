@@ -19,9 +19,9 @@ FONT = {**GLYPHS,
     "U":[17,17,17,17,17,17,14], "V":[17,17,17,17,17,10,4],
     "W":[17,17,17,21,21,27,17], "X":[17,17,10,4,10,17,17],
     "Y":[17,17,10,4,4,4,4], "Z":[31,1,2,4,8,16,31],
-    ".":[0,0,0,0,0,6,6], " ":[0]*7
+    ".":[0,0,0,0,0,6,6], " ":[0]*7, "/":[1,1,2,4,8,16,16]
 }
-ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ. "
+ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ. /"
 EXCUSES = [
     ("I WAS DUE.", "STILL AM."),
     ("LUCKY ROBE.", "WRONG SIZE."),
@@ -105,7 +105,7 @@ def board(won):
     index = {ch:i for i,ch in enumerate(ALPHABET + ''.join(TRIM))}
     grid = ["+--------------+", "|              |", "|              |",
             "|*============*|", "|ROOMS 0 WAVE 2|", "|KOS 0 " + ("HELD" if won else "LOST") + " 000|",
-            "|BANKED     000|", "|*============*|", "|              |", "|              |",
+            "|BANKED     000|", "|HIT 00/00 000S|", "|              |", "|              |",
             "|   A * AGAIN  |", "+--------------+"]
     cells, attrs = [], []
     for y, row in enumerate(grid):
@@ -117,7 +117,7 @@ def board(won):
                 colour = 3
             else:
                 cell = index[ch]
-                if (4<=y<=6 or y in (8,9) or ch=='*') and ch != '|':
+                if (4<=y<=9 or ch=='*') and ch != '|':
                     colour = 3
                 if ch in '+|' and x==15:
                     colour |= 0x20

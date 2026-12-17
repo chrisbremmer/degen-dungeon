@@ -23,6 +23,8 @@ Combat state lives in the project engine plugin, in `combat.c`. The boot counter
 | `finished` | Freezes the room while the scorecard is visible. A and Start restart the scene. |
 | `gate_open` | Set once on clear after the final damage check. Clears projectiles and lets the player leave through the north door. Reset on scene entry. |
 | `dd_excuse` | Next excuse, 0–7. Advances on a bust and resets at power-on. |
+| `attempts`, `sampled[5]`, `hits` | First 20 chips actually launched in this room. The projectile slot records eligibility until impact or reuse. |
+| `room_start`, `elapsed` | First display tick of the current second and completed 60-tick seconds, capped at 999. From the first spawn to a bust or the door opening. |
 
 ## Development flags
 
