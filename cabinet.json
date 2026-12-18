@@ -24,6 +24,7 @@
     "Game Boy Color",
     "ModRetro Chromatic"
   ],
+  "cover": "cabinet/cover.png",
   "screenshots": [
     "docs/v05.png"
   ],
